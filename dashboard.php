@@ -100,7 +100,4 @@ echo '<section class="dashboard-intro"><div><span class="dashboard-eyebrow">OVER
           </div>
         </div>
       </div>
-  <div class="row mx-auto">
-    <div class="col-12 mx-auto my-3 card shadow bg-white"><canvas id="myChart"></canvas></div>
-    <div class="col-12 mx-auto my-3 card shadow bg-white"><canvas id="myChart2"></canvas></div>
-  </div>';
+  <h4 class="dashboard-section-title">Loan activity</h4><div class="dashboard-charts"><div class="dashboard-chart card shadow bg-white"><canvas id="myChart"></canvas></div><div class="dashboard-chart card shadow bg-white"><canvas id="myChart2"></canvas></div></div>';

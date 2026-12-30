@@ -16,7 +16,7 @@
     if (document.querySelector('.sidebar.expand')) toggleSidebar();
   }
 
-  for (const parent of [workspace, document.querySelector('.deposit-nav')]) {
+  for (const parent of [workspace, document.querySelector('.deposit-nav')].filter(Boolean)) {
     parent.addEventListener('click', event => {
       const button = event.target.closest('button[data-page]');
       if (button) showPage(button.dataset.page);
@@ -36,5 +36,7 @@
     entry.hidden = false;
     entry.querySelector('input').focus();
   });
-  showPage('post');
+  const open = document.getElementById('open-marketer-dashboard');
+  if (open) open.addEventListener('click', () => showPage('post'));
+  if (document.currentScript.dataset.autoOpen === '1') showPage('post');
 })();

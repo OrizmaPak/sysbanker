@@ -1,5 +1,5 @@
 <?php
-if (empty($isMarketer) || empty($_SESSION['username'])) {
+if (empty($canViewMarketer) || empty($_SESSION['username'])) {
     http_response_code(403);
     exit;
 }

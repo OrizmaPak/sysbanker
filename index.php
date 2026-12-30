@@ -6,6 +6,8 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
   header('Location: login.php');
   exit;
 }
+$isSuperadmin = strcasecmp(trim($_SESSION['username'] ?? ''), 'superadmin@gmail.com') === 0;
+$canViewMarketer = $isSuperadmin || strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
 $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
 ?>
 <!DOCTYPE html>
@@ -131,6 +133,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
             <button data-page="view"><i class="fa fa-list-alt"></i> View Deposits</button>
           </nav>
         <?php else: ?>
+        <?php if ($isSuperadmin): ?><div class="superadmin-marketer"><button type="button" id="open-marketer-dashboard" title="Marketer dashboard"><i class="fa fa-users" aria-hidden="true"></i><span>Marketer dashboard</span></button></div><?php endif; ?>
         <div>
           <li id="dashboard" class="currentnav" name="overview" style="font-size: 14px;">&nbsp;&nbsp;&nbsp;Dashboard&nbsp;<i class="fa fa-tachometer pull-right mr-3" style="font-size: 16px;"></i></li>
         </div>
@@ -542,10 +545,10 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <script src="js/main.js"></script>
   <script src="js/workspace-nav.js"></script>
   <script src="js/user.js"></script>
-  <?php if ($isMarketer) { ?>
-    <?php include __DIR__ . "/marketer.php"; ?>
-    <script src="js/marketer.js"></script>
-  <?php } else { ?>
+  <?php if ($canViewMarketer) { include __DIR__ . "/marketer.php"; ?>
+    <script src="js/marketer.js?v=2" data-auto-open="<?= $isMarketer ? '1' : '0' ?>"></script>
+  <?php } ?>
+  <?php if (!$isMarketer) { ?>
   <script src="js/borrowers.js"></script>
   <script src="js/loans.js"></script>
   <script src="js/repayments.js"></script>
