@@ -64,7 +64,7 @@ async function loadDashboard() {
     datasets: [
       {
         label: "Loans released",
-        backgroundColor: "#2262d5",
+        backgroundColor: "#0b7699",
         data: loancount,
         fill: false,
       },
@@ -76,7 +76,7 @@ async function loadDashboard() {
     datasets: [
       {
         label: "Principal released",
-        backgroundColor: "#2262d5",
+        backgroundColor: "#0b7699",
         data: loanprincipal,
         fill: false,
       },
@@ -170,7 +170,7 @@ async function loadDashboard2() {
     datasets: [
       {
         label: "Loans released",
-        backgroundColor: "#2262d5",
+        backgroundColor: "#0b7699",
         data: loancount,
         fill: false,
       },
@@ -182,7 +182,7 @@ async function loadDashboard2() {
     datasets: [
       {
         label: "Principal released",
-        backgroundColor: "#2262d5",
+        backgroundColor: "#0b7699",
         data: loanprincipal,
         fill: false,
       },
