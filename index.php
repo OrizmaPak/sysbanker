@@ -24,7 +24,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=5" />
+  <link rel="stylesheet" href="css/workspace.css?v=6" />
 </head>
 
 <body class="bg-light">

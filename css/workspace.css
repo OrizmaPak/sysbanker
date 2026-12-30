@@ -225,3 +225,12 @@ button.accept-action{background:#1559d5;color:white}
 body.nav-compact .sidebar-profile{justify-content:center;padding:14px 0}
 body.nav-compact .profile-details,body.nav-compact .location-switcher{display:none}
 }
+
+@media screen {
+.btn-primary,#sysmainpanel .btn-primary,.modal-content .btn-primary,button.accept-action{background-color:#416b9c;border-color:#416b9c;color:#fff}
+.btn-primary:hover,#sysmainpanel .btn-primary:hover,.modal-content .btn-primary:hover,button.accept-action:hover{background-color:#345a88;border-color:#345a88;color:#fff}
+.btn-primary:active,#sysmainpanel .btn-primary:active,.modal-content .btn-primary:active{background-color:#2c4e77!important;border-color:#2c4e77!important}
+.btn-danger,#sysmainpanel .btn-danger,.modal-content .btn-danger,#sysmainpanel #uploadfromexcelbtn{background-color:#a34f5c;border-color:#a34f5c;color:#fff}
+.btn-danger:hover,#sysmainpanel .btn-danger:hover,.modal-content .btn-danger:hover,#sysmainpanel #uploadfromexcelbtn:hover{background-color:#893d49;border-color:#893d49;color:#fff}
+.btn-danger:active,#sysmainpanel .btn-danger:active,.modal-content .btn-danger:active{background-color:#75323e!important;border-color:#75323e!important}
+}
