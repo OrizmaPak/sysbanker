@@ -84,9 +84,16 @@ $userhtml .= "<div class='form-group'><label for='userrole'
 <select id='userrole' name='userrole' class='custom-select' title='Select user role.'>
 <option value=''>--Select&nbsp;User&nbsp;Role--&nbsp;</option>";
 
+$hasMarketer = false;
 foreach ($roles as $role) {
   $role = $role['role'];
+  if (strcasecmp(trim($role), 'Marketer') === 0) {
+    $hasMarketer = true;
+  }
   $userhtml .= "<option value='$role'>$role</option>";
+}
+if (!$hasMarketer) {
+  $userhtml .= "<option value='Marketer'>Marketer</option>";
 }
 
 $userhtml .= "</select>
