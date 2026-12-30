@@ -88,3 +88,50 @@ body.bg-light{background:#f2f6fc!important;color:var(--ink);font:15px/1.5 "Segoe
 .sidebar:not(.expand){visibility:hidden}
 }
 @media screen and (max-width:370px){.sb-brand i{display:none}}
+@media screen {
+#menutoggle-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;border-radius:10px;color:white}
+#menutoggle-btn #menutoggle{font-size:19px!important}
+.sidebar-profile{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;padding:12px 6px 8px;font-size:13px;font-weight:650}
+.sidebar-profile img{width:26px!important;height:26px!important}
+.sidebar-profile span{line-height:1.25!important}
+.sidebar-location{width:100%;padding:0 0 0 2px;color:#9fc6f5;line-height:1.3}
+.sidebar-location small{font-size:11px}
+.location-form{margin:4px 0 12px!important;padding:0 4px!important}
+.location-form .custom-select{height:33px;font-size:12px;border:0;border-radius:7px 0 0 7px}
+.location-form .btn{font-size:12px;border-radius:0 7px 7px 0}
+.left-nav-items{display:flex;align-items:center;gap:6px}
+.left-nav-items .btn-group{gap:4px}
+.left-nav-items .btn{width:40px;height:40px;padding:0!important;border-radius:11px;display:inline-flex;align-items:center;justify-content:center}
+.left-nav-items .btn i{font-size:18px!important}
+.left-nav-items .dropdown-toggle{width:48px;background:#ffffff1c;border:1px solid #ffffff2e}
+.left-nav-items .dropdown-toggle:after{margin-left:7px}
+.navbar .dropdown-menu{border:1px solid #dce6f4;border-radius:14px;box-shadow:0 12px 32px #0c28532e!important;overflow:hidden}
+.navbar .dropdown-menu.account-menu{min-width:230px;padding:8px!important}
+.account-heading{padding:9px 12px;color:#70839d;font-size:11px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
+.navbar .dropdown-item{border-radius:8px;display:flex;align-items:center;gap:8px}
+.navbar .dropdown-item i{width:28px;height:28px;display:grid;place-items:center;background:#eaf2ff;color:#1a5dca;border-radius:8px}
+.navbar .dropdown-item:hover i{color:#174992}
+#notifications-container{left:auto!important;right:0!important;min-width:min(390px,calc(100vw - 24px))!important;max-height:min(500px,70vh);overflow-y:auto;padding:8px!important}
+#notifications-container .list-group-item{border:0;border-bottom:1px solid #edf2f8;padding:12px;color:#263f61}
+#notifications-container p{padding:16px;margin:0;color:#5d728f}
+#badge-indicator{top:0;right:0;left:auto;font-size:10px}
+.search-navbar{background:#fff!important;box-shadow:-8px 0 40px #0a234029;max-width:100vw;padding-top:12px}
+.search-navbar h6{text-align:left!important;font-size:21px;font-weight:700;margin:20px 0 3px;color:#14345d}
+.search-caption{color:#667c98;font-size:13px;margin-bottom:18px}
+.search-close{float:right;background:#edf3fc;border:0;border-radius:9px;width:36px;height:36px;color:#294f80}
+.search-navbar select,.search-navbar input{height:44px;border-radius:9px;border-color:#c5d5e9}
+.search-navbar #searchbuttontop{padding:9px 18px}
+}
+@media screen and (min-width:769px){
+.navbar.fixed-top{justify-content:flex-start!important;gap:12px}
+.sb-brand{position:static}
+.left-nav-items{margin-left:auto}
+body.nav-compact .sidebar{width:68px}
+body.nav-compact .main{margin-left:68px!important;width:calc(100vw - 68px)}
+body.nav-compact .sidebar-profile span,body.nav-compact .sidebar-location,body.nav-compact .location-form,body.nav-compact .sidebar>.text-center,body.nav-compact .card-header p,body.nav-compact .sidebar .collapse,body.nav-compact .sidebar .collapsing{display:none!important}
+body.nav-compact .sidebar-profile{justify-content:center;padding:12px 0}
+body.nav-compact .sidebar .card-header a{justify-content:center;padding:8px}
+body.nav-compact #dashboard{font-size:0!important;justify-content:center;padding:8px}
+body.nav-compact .deposit-nav button{font-size:0;justify-content:center;padding:8px}
+body.nav-compact .sidebar-content-wrapper{padding:0 6px 20px!important}
+}

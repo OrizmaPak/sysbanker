@@ -24,7 +24,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=1" />
+  <link rel="stylesheet" href="css/workspace.css?v=2" />
 </head>
 
 <body class="bg-light">
@@ -58,7 +58,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
     <input type='hidden' id='itemstatus' />
     <input type='hidden' id='which' />
     <div>
-      <button aria-label="Toggle navigation" id="menutoggle-btn" class="btn btn-transparent pl-1 pr-0 mx-0" onclick="toggleSidebar()">
+      <button aria-label="Toggle navigation" id="menutoggle-btn" class="btn btn-transparent pl-1 pr-0 mx-0" onclick="toggleWorkspaceNavigation()">
         <i id="menutoggle" class="fa fa-bars text-white" style="cursor: pointer; font-size: 25px;"></i>
       </button>
     </div>
@@ -67,17 +67,17 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
     </div>
     <div class="left-nav-items">
       <div class="btn-group <?= $isMarketer ? 'd-none' : '' ?>">
-        <button class="btn btn-transparent text-white" title="Search" onclick="toggleSearch()">
+        <button class="btn btn-transparent text-white" title="Search" aria-label="Search" onclick="toggleSearch()">
           <i class="fa fa-search"></i>
         </button>
-        <button id="notification-btn" class="btn btn-transparent" data-toggle="dropdown" data-placement="bottom" title="Notifications">
+        <button id="notification-btn" aria-label="Notifications" aria-haspopup="true" class="btn btn-transparent" data-toggle="dropdown" data-placement="bottom" title="Notifications">
           <i class="fa fa-bell-o text-white" style="font-size: 20px;"></i>
           <span id="badge-indicator" class="text-white badge-pill badge-danger px-1 d-none"></span>
         </button>
         <div class="dropdown-menu dropdown-menu-right bg-white m-0 p-0" id='notifications-container'></div>
       </div>
       <div class="btn-group">
-        <button type="button" class="btn btn-transparent dropdown-toggle" data-toggle="dropdown" title="User Account">
+        <button type="button" class="btn btn-transparent dropdown-toggle" data-toggle="dropdown" aria-label="User account" aria-haspopup="true" title="User Account">
           <i class="fa fa-user text-white"></i>
         </button>
         <?php
@@ -85,10 +85,10 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
         $access = $isMarketer ? "" : getUserPermissions($_SESSION["username"])['userpermissions'];
         $access = explode(",", $access);
         ?>
-        <div class="dropdown-menu dropdown-menu-right bg-primary text-white" style="width: 100px; font-size: 14px;">
+        <div class="dropdown-menu dropdown-menu-right account-menu"><div class="account-heading">Account</div>
           <?php if ($_SESSION['userrole'] == "Admin") { ?><a class="dropdown-item px-1" id="manageuser" name="manageuser" style="cursor: pointer;"><i class="fa fa-user-plus"></i>&nbsp;User</a><?php } ?>
           <a class="dropdown-item px-1" id="changepassword" name="changepassword" style="cursor: pointer;"><i class="fa fa-key"></i>&nbsp;Change Password </a>
-          <hr />
+          <div class="dropdown-divider"></div>
           <a class="dropdown-item px-1" id="logout" style="cursor: pointer;" onclick="alertLogout()"><i class="fa fa-sign-out"></i>&nbsp;Log Out</a>
         </div>
       </div>
@@ -97,15 +97,15 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <div class="body" style="padding-top: 50px;">
     <div class="sidebar bg-primary">
       <div class="sidebar-content-wrapper">
-        <div class="my-3 ml-1">
+        <div class="sidebar-profile">
           <img alt="" onerror="this.hidden=true" src="images/<?= $_SESSION["userimage"] ?>" style="width: 30px; height: 30px; border-radius: 50%;" />&nbsp;
           <span style="line-height: 30px;" class="text-uppercase"><?= $_SESSION["firstname"] . " " . $_SESSION["lastname"] ?></span>
-          <div class="px-2 pt-2"><i class="fa fa-bank"></i>&nbsp;&nbsp;<small><?= $_SESSION["location"] ?></small></div>
+          <div class="sidebar-location"><i class="fa fa-bank"></i>&nbsp;&nbsp;<small><?= $_SESSION["location"] ?></small></div>
         </div>
         <?php
         $item = getLocationList();
         if ($_SESSION["userrole"] == "Admin") {
-          echo "<div class='input-group my-3 px-1 location-form'>
+          echo "<div class='input-group location-form'>
               <select type='text' class='custom-select px-0' id='officelocation'>";
           if ($item != null) {
             echo "<option value='" . $_SESSION["location"] . "'>" . $_SESSION["location"] . "</option>";
@@ -493,9 +493,9 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
     </div>
   </div>
   <div class="search-navbar bg-light">
-    <button onclick="toggleSearch()" class="btn btn-sm btn-dark font-weight-bold m-1"><i class="fa fa-times"></i>&nbsp;close</button>
+    <button onclick="toggleSearch()" class="search-close" aria-label="Close search"><i class="fa fa-times"></i></button>
     <div class="mx-1 mx-md-3 my-3">
-      <h6 class="text-center">SEARCH EVERYWHERE</h6>
+      <h6>Search the workspace</h6><p class="search-caption">Find an account by name or number</p>
       <form class="d-flex no-wrap" id="searchform">
         <div class="form-group">
           <select class="custom-select" id='searchparam' name='searchparam' title='select the product to search from'>
@@ -537,6 +537,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <script src="js/moment.js"></script>
   <script src="js/inputformatter.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/workspace-nav.js"></script>
   <script src="js/user.js"></script>
   <?php if ($isMarketer) { ?>
     <?php include __DIR__ . "/marketer.php"; ?>
