@@ -4,7 +4,9 @@ date_default_timezone_set("Africa/Lagos");
 include 'scripts/FunctionsPage.php';
 if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
   header('Location: login.php');
+  exit;
 }
+$isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,8 +14,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LF-OP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cambay&display=swap" rel="stylesheet">
+  <title>Sysbanker EE</title>
   <link rel="stylesheet" href="css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/toastr.css" />
   <link rel="stylesheet" href="css/fontawesome/css/font-awesome.min.css" />
@@ -23,6 +24,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
+  <link rel="stylesheet" href="css/workspace.css?v=1" />
 </head>
 
 <body class="bg-light">
@@ -31,7 +33,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
     <div class="confirm-dialog mx-2">
       <i class="fa fa-exclamation-triangle text-danger text-center fa-2x p-1"></i>
       <div class="confirm-title">
-        <h6>Are you sure to want to logout ? All Unsaved data will be lost</h6>
+        <h6>Sign out? Unsaved changes will be lost.</h6>
       </div>
       <div class="confirm-actions">
         <button onclick="closeLogout()" class="reject-action"><i class="fa fa-times"></i>&nbsp;Cancel</button>
@@ -56,15 +58,15 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
     <input type='hidden' id='itemstatus' />
     <input type='hidden' id='which' />
     <div>
-      <button id="menutoggle-btn" class="btn btn-transparent pl-1 pr-0 mx-0" onclick="toggleSidebar()">
+      <button aria-label="Toggle navigation" id="menutoggle-btn" class="btn btn-transparent pl-1 pr-0 mx-0" onclick="toggleSidebar()">
         <i id="menutoggle" class="fa fa-bars text-white" style="cursor: pointer; font-size: 25px;"></i>
       </button>
     </div>
     <div class="text-white font-weight-bold">
-      <h5>Sysbanker EE</h5>
+      <h5 class="sb-brand"><i class="fa fa-bank" aria-hidden="true"></i> Sysbanker <b>EE</b></h5>
     </div>
     <div class="left-nav-items">
-      <div class="btn-group">
+      <div class="btn-group <?= $isMarketer ? 'd-none' : '' ?>">
         <button class="btn btn-transparent text-white" title="Search" onclick="toggleSearch()">
           <i class="fa fa-search"></i>
         </button>
@@ -80,7 +82,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
         </button>
         <?php
         // get permissions for this user's role
-        $access = getUserPermissions($_SESSION["username"])['userpermissions'];
+        $access = $isMarketer ? "" : getUserPermissions($_SESSION["username"])['userpermissions'];
         $access = explode(",", $access);
         ?>
         <div class="dropdown-menu dropdown-menu-right bg-primary text-white" style="width: 100px; font-size: 14px;">
@@ -96,7 +98,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
     <div class="sidebar bg-primary">
       <div class="sidebar-content-wrapper">
         <div class="my-3 ml-1">
-          <img src="images/<?= $_SESSION["userimage"] ?>" style="width: 30px; height: 30px; border-radius: 50%;" />&nbsp;
+          <img alt="" onerror="this.hidden=true" src="images/<?= $_SESSION["userimage"] ?>" style="width: 30px; height: 30px; border-radius: 50%;" />&nbsp;
           <span style="line-height: 30px;" class="text-uppercase"><?= $_SESSION["firstname"] . " " . $_SESSION["lastname"] ?></span>
           <div class="px-2 pt-2"><i class="fa fa-bank"></i>&nbsp;&nbsp;<small><?= $_SESSION["location"] ?></small></div>
         </div>
@@ -120,6 +122,12 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
             </div>";
         }
         ?>
+        <?php if ($isMarketer): ?>
+          <nav class="deposit-nav" aria-label="Marketer">
+            <button data-page="post"><i class="fa fa-plus-circle"></i> Post Deposit</button>
+            <button data-page="view"><i class="fa fa-list-alt"></i> View Deposits</button>
+          </nav>
+        <?php else: ?>
         <div>
           <li id="dashboard" class="currentnav" name="overview" style="font-size: 14px;">&nbsp;&nbsp;&nbsp;Dashboard&nbsp;<i class="fa fa-tachometer pull-right mr-3" style="font-size: 16px;"></i></li>
         </div>
@@ -441,9 +449,10 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
             <?php if (in_array("TOGGLE ACCOUNT STATUS", $access)) { ?><li id="toggleaccountstatus" name="toggleaccountstatus"><i class="fa fa-square"></i>&nbsp;Toggle&nbsp;Account&nbsp;Status</li><?php } ?>
           </div>
         </div>
+        <?php endif; ?>
       </div>
       <div class="text-center font-weight-bold pt-1" style="font-size: 13px;">
-        <img src="images/logos/<?= getOrganisationInfo()["logo"] ?>" width="20px" height="20px" />
+        <img alt="" onerror="this.hidden=true" src="images/logos/<?= getOrganisationInfo()["logo"] ?>" width="20px" height="20px" />
         <?= getOrganisationInfo()["companyname"] ?>
       </div>
     </div>
@@ -529,6 +538,10 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
   <script src="js/inputformatter.js"></script>
   <script src="js/main.js"></script>
   <script src="js/user.js"></script>
+  <?php if ($isMarketer) { ?>
+    <?php include __DIR__ . "/marketer.php"; ?>
+    <script src="js/marketer.js"></script>
+  <?php } else { ?>
   <script src="js/borrowers.js"></script>
   <script src="js/loans.js"></script>
   <script src="js/repayments.js"></script>
@@ -547,6 +560,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
   <script src="js/dashboard.js"></script>
   <script src="js/budget.js"></script>
   <script src="js/search.js"></script>
+  <?php } ?>
 </body>
 
 </html>

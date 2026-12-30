@@ -2,9 +2,8 @@ function validateLogin() {
   var flag = 1;
   var mssg = "";
 
-  var semail = /^[\w]+(\.[\w]+)*@([\w]+\.)+[a-z]{2,7}$/i;
-  if (document.getElementById("username").value.trim().length < 1 || !semail.test(document.getElementById("username").value.trim())) {
-    mssg = "Username is required <br/>";
+  if (!document.getElementById("username").validity.valid) {
+    mssg = "Enter your email address.";
     flag = 0;
   }
 
@@ -50,7 +49,9 @@ function getParams() {
 }
 
 async function verifyUser () {
-  if (!validateLogin()) return;
+  const button = document.getElementById("userlogin");
+  if (button.disabled || !validateLogin()) return;
+  button.disabled = true;
 
   try {
     document.getElementById("userlogin").innerHTML = `processing...&nbsp;&nbsp;<i class="fa fa-refresh fa-spin"></i>`;
@@ -58,7 +59,7 @@ async function verifyUser () {
     const result = await res.text();
 
     if (result.trim() === "INVALID USER" || result.trim() === "OTHERS") {
-      document.getElementById("loginmessage").innerHTML = result;
+      document.getElementById("loginmessage").textContent = result;
       document.getElementById("loginmessage").classList.add("error");
       document.getElementById("loginmessage").classList.remove("success");
       document.getElementById("loginmessage").style.visibility = "visible";
@@ -71,27 +72,30 @@ async function verifyUser () {
       document.getElementById("userlogin").innerHTML = `Login&nbsp;<i class="fa fa-sign-in"></i>`;
       window.location.href = "index.php";
     } else {
-      document.getElementById("loginmessage").innerHTML = result;
+      document.getElementById("loginmessage").textContent = result;
       document.getElementById("loginmessage").classList.add("error");
       document.getElementById("loginmessage").classList.remove("success");
       document.getElementById("loginmessage").style.visibility = "visible";
       document.getElementById("userlogin").innerHTML = `Login&nbsp;<i class="fa fa-sign-in"></i>`;
     }
-  } catch ({message: error}) {
-    // document.getElementById("userlogin").innerHTML = `Login&nbsp;<i class="fa fa-sign-in"></i>`;  
-    console.error(error)  
+  } catch {
+    document.getElementById("loginmessage").textContent = "Unable to sign in. Check your connection and try again.";
   } finally {
-    document.getElementById("userlogin").innerHTML = `Login&nbsp;<i class="fa fa-sign-in"></i>`;
+    button.disabled = false;
+    button.innerHTML = 'Sign in <span aria-hidden="true">→</span>';
   }
 };
 
-document.getElementById("userlogin").addEventListener("click", e => {
+document.getElementById("formuserlogin").addEventListener("submit", e => {
   e.preventDefault();
   verifyUser();
 });
 
 document.getElementById("reveal").addEventListener("click", e => {
-  if (e.target.classList.contains("fa-eye")) {
+  const visible = e.target.classList.contains("fa-eye");
+  e.target.setAttribute("aria-pressed", String(visible));
+  e.target.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+  if (visible) {
     e.target.classList.remove("fa-eye");
     e.target.classList.add("fa-eye-slash");
     document.getElementById("password").type = "text";

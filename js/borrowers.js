@@ -1512,4 +1512,4 @@ var smstoallborrowers = document.getElementById("smstoallborrowers");
 if (smstoallborrowers) smstoallborrowers.addEventListener("click", openBorrowerSMS, false);
 
 const borrowerloandetail = document.getElementById("borrowerloandetail");
-borrowerloandetail.addEventListener("click", openBorrowerLoanDetail, false);
+if (borrowerloandetail) borrowerloandetail.addEventListener("click", openBorrowerLoanDetail, false);

@@ -10,8 +10,8 @@ if (!isset($_SESSION["username"])) {
   </div>
 </div>');
 }
-echo '<h4 class="text-left">DASHBOARD</h4>
-      <div class="row mx-auto">
+echo '<h4 class="text-left">Dashboard</h4>
+      <div class="row mx-auto sb-summary">
         <div class="col-lg-4 col-md-6 ">
           <div class="mx-1 my-2 d-flex shadow bg-white dashboard-card" style="min-height: 120px;">
             <div class="bg-success text-center p-1 card-icon"><i class="fa fa-users text-white py-3" style="font-size: 4rem; min-width: 100px; text-align: center;"></i></div>
@@ -82,7 +82,7 @@ echo '<h4 class="text-left">DASHBOARD</h4>
           </div>
         </div>
         
-        <div class="col-lg-4 col-md-6 d-none d-md-block">
+        <div class="d-none">
           <div class="mx-1 my-2 d-flex shadow bg-white dashboard-card" style="min-height: 120px; cursor:pointer;" onclick="">
             <div class="bg-warning text-center p-1 card-icon hide"><i class="fa fa-line-chart text-white py-3" style="font-size: 4rem; min-width: 100px;"></i></div>
             <div class="w-75 text-left p-2 hide">
@@ -99,8 +99,7 @@ echo '<h4 class="text-left">DASHBOARD</h4>
           </div>
         </div>
       </div>
-      <div class="mt-5 mb-2"></div>
-  <div class="row">
-    <div class="col-md-11 mx-auto my-3 card shadow bg-white"><canvas id="myChart"></canvas></div>
-    <div class="col-md-11 mx-auto my-3 card shadow bg-white"><canvas id="myChart2"></canvas></div>
+  <div class="row mx-auto">
+    <div class="col-12 mx-auto my-3 card shadow bg-white"><canvas id="myChart"></canvas></div>
+    <div class="col-12 mx-auto my-3 card shadow bg-white"><canvas id="myChart2"></canvas></div>
   </div>';
