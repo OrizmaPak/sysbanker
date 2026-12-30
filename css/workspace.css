@@ -204,3 +204,24 @@ button.accept-action{background:#1559d5;color:white}
 #sysmainpanel .btn-light,.modal-content .btn-light{background:#edf3fb;border-color:#cbd9e9;color:#20466f}
 #sysmainpanel .btn-link,.modal-content .btn-link{color:#1559b5}
 }
+
+@media screen {
+.sidebar-profile{display:flex;align-items:center;flex-wrap:nowrap;gap:11px;padding:16px 8px 12px;margin:0}
+.profile-avatar{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#4594ed,#2850a7);border:1px solid #8cc2ff55;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em}
+.profile-details{min-width:0;display:flex;flex-direction:column;gap:3px}
+.sidebar-profile .profile-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:13px;font-weight:700;letter-spacing:.01em}
+.sidebar-profile .sidebar-location{width:auto;display:block;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b7d3f5;font-size:12px;font-weight:400}
+.sidebar-location i{color:#7fc6fa;margin-right:4px}
+.location-switcher{margin:0 4px 14px;padding:10px;background:#ffffff0b;border:1px solid #b4d5ff20;border-radius:12px}
+.location-switcher label{display:block;margin:0 0 6px;color:#a8c7eb;font-size:10px;letter-spacing:.08em;font-weight:700}
+.location-controls{display:flex;gap:6px}
+.location-controls .custom-select{height:34px;min-width:0;padding-left:10px;border:1px solid #b6d3f52b;border-radius:8px;color:#ecf6ff;background-color:#1a406e;font-size:12px}
+.location-controls .custom-select option{background:#fff;color:#183b63}
+.location-controls .custom-select:focus{border-color:#75b7ff;box-shadow:0 0 0 3px #65aafc33}
+.location-apply{flex:0 0 34px;height:34px;border:0;border-radius:8px;background:#2875df;color:white;cursor:pointer}
+.location-apply:hover{background:#4089ed}
+}
+@media screen and (min-width:769px){
+body.nav-compact .sidebar-profile{justify-content:center;padding:14px 0}
+body.nav-compact .profile-details,body.nav-compact .location-switcher{display:none}
+}

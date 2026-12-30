@@ -24,7 +24,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=4" />
+  <link rel="stylesheet" href="css/workspace.css?v=5" />
 </head>
 
 <body class="bg-light">
@@ -97,31 +97,34 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <div class="body" style="padding-top: 50px;">
     <div class="sidebar bg-primary">
       <div class="sidebar-content-wrapper">
-        <div class="sidebar-profile">
-          <img alt="" onerror="this.hidden=true" src="images/<?= $_SESSION["userimage"] ?>" style="width: 30px; height: 30px; border-radius: 50%;" />&nbsp;
-          <span style="line-height: 30px;" class="text-uppercase"><?= $_SESSION["firstname"] . " " . $_SESSION["lastname"] ?></span>
-          <div class="sidebar-location"><i class="fa fa-bank"></i>&nbsp;&nbsp;<small><?= $_SESSION["location"] ?></small></div>
-        </div>
         <?php
-        $item = getLocationList();
-        if ($_SESSION["userrole"] == "Admin") {
-          echo "<div class='input-group location-form'>
-              <select type='text' class='custom-select px-0' id='officelocation'>";
-          if ($item != null) {
-            echo "<option value='" . $_SESSION["location"] . "'>" . $_SESSION["location"] . "</option>";
-            foreach ($item as $key => $value) {
-              if ($value != $_SESSION["location"]) {
-                echo "<option value='" . $value . "'>" . $value . "</option>";
-              }
-            }
-          }
-          echo "</select>
-              <div class='input-group-append'>
-                <button class='btn btn-primary py-0 px-1' onclick='changeLocation()'>Enter&nbsp;<i class='fa fa-sign-in'></i></button>
-              </div>
-            </div>";
-        }
+        $displayName = trim(($_SESSION["firstname"] ?? "") . " " . ($_SESSION["lastname"] ?? ""));
+        $initials = strtoupper(substr($_SESSION["firstname"] ?? "", 0, 1) . substr($_SESSION["lastname"] ?? "", 0, 1));
+        $locationName = $_SESSION["location"] ?? "";
         ?>
+        <div class="sidebar-profile">
+          <div class="profile-avatar" aria-hidden="true"><?= htmlspecialchars($initials ?: "U", ENT_QUOTES, "UTF-8") ?></div>
+          <div class="profile-details">
+            <span class="profile-name"><?= htmlspecialchars($displayName, ENT_QUOTES, "UTF-8") ?></span>
+            <span class="sidebar-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <?= htmlspecialchars($locationName, ENT_QUOTES, "UTF-8") ?></span>
+          </div>
+        </div>
+        <?php if ($_SESSION["userrole"] == "Admin"): ?>
+          <div class="location-switcher">
+            <label for="officelocation">WORKING LOCATION</label>
+            <div class="location-controls">
+              <select class="custom-select" id="officelocation">
+                <option value="<?= htmlspecialchars($locationName, ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($locationName, ENT_QUOTES, "UTF-8") ?></option>
+                <?php foreach ((getLocationList() ?: []) as $location): ?>
+                  <?php if ($location != $locationName): ?>
+                    <option value="<?= htmlspecialchars($location, ENT_QUOTES, "UTF-8") ?>"><?= htmlspecialchars($location, ENT_QUOTES, "UTF-8") ?></option>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </select>
+              <button class="location-apply" type="button" onclick="changeLocation()" aria-label="Apply selected location" title="Apply selected location"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        <?php endif; ?>
         <?php if ($isMarketer): ?>
           <nav class="deposit-nav" aria-label="Marketer">
             <button data-page="post"><i class="fa fa-plus-circle"></i> Post Deposit</button>
