@@ -12,10 +12,14 @@ if [[ -f "$state/commit" ]]; then read -r baseline < "$state/commit"; fi
 git merge-base --is-ancestor "$baseline" HEAD || { echo 'Deployment baseline is not an ancestor of HEAD.' >&2; exit 1; }
 backup=$(mktemp -d "$state/backup.XXXXXXXX")
 files=()
+pages=()
+git diff --no-renames --name-only -z "$baseline" HEAD > "$backup/changes"
 while IFS= read -r -d '' file; do
   case "$file" in
     .gitignore|.cpanel.yml|deploy-sysbanker.sh) continue ;;
-    css/*.css|js/*.js|*.php) ;;
+    css/*.css|js/*.js) ;;
+    */*) echo "Unexpected nested path: $file" >&2; exit 1 ;;
+    *.php) ;;
     *) echo "Unexpected tracked path: $file" >&2; exit 1 ;;
   esac
   case "$file" in config.php|sendemail.php|testbanklist.php|js/main.js) echo "Excluded path: $file" >&2; exit 1 ;; esac
@@ -33,9 +37,13 @@ while IFS= read -r -d '' file; do
   else
     [[ ! -e "$dest" ]] || { echo "New file already exists on live site: $file" >&2; exit 1; }
   fi
-  files+=("$file")
-done < <(git diff --name-only -z "$baseline" HEAD)
-for file in "${files[@]}"; do
+  case "$file" in
+    index.php|login.php) pages+=("$file") ;;
+    *) files+=("$file") ;;
+  esac
+done < "$backup/changes"
+# Publish entry pages only after the assets and templates they reference.
+for file in "${files[@]}" "${pages[@]}"; do
   dest="$live/$file"
   temp=$(mktemp "${dest}.deploy.XXXXXXXX")
   git show "HEAD:$file" > "$temp"
