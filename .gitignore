@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/*.php
+!/css/
+!/css/**/
+!/css/**/*.css
+!/js/
+!/js/**/
+!/js/**/*.js
+
+# Keep live configuration and embedded credentials out of history.
+/config.php
+/sendemail.php
+/testbanklist.php
