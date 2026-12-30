@@ -170,3 +170,37 @@ button.accept-action{background:#1559d5;color:white}
 .modal-footer{padding:14px 18px}
 .confirm-dialog{padding:22px 18px 18px}
 }
+
+@media screen {
+#sysmainpanel :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),select,textarea),
+.modal-content :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),select,textarea){
+  border:1px solid #bacde4;border-radius:9px;background-color:#fff;color:#183b63;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+#sysmainpanel :is(input,select,textarea)::placeholder,.modal-content :is(input,textarea)::placeholder{color:#6b809b;opacity:1}
+#sysmainpanel :is(input,select,textarea):not([type="hidden"]):focus,.modal-content :is(input,select,textarea):focus{
+  border-color:#2674dd;outline:0;box-shadow:0 0 0 3px rgba(38,116,221,.18)
+}
+#sysmainpanel :is(input,select,textarea):disabled,.modal-content :is(input,select,textarea):disabled,
+#sysmainpanel :is(input,textarea)[readonly]{background-color:#edf2f8;color:#526b88;opacity:1}
+#sysmainpanel :is(input[type="checkbox"],input[type="radio"]),.modal-content :is(input[type="checkbox"],input[type="radio"]){accent-color:#1559d5}
+#sysmainpanel :is(.btn,input[type="button"],input[type="submit"],input[type="reset"]),.modal-content .btn{
+  border-radius:9px;font-weight:600;letter-spacing:.01em;
+  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease
+}
+#sysmainpanel :is(.btn,input[type="button"],input[type="submit"],input[type="reset"]):focus-visible,
+.modal-content .btn:focus-visible{outline:3px solid #81b9ff;outline-offset:2px}
+#sysmainpanel :is(.btn,input[type="button"],input[type="submit"],input[type="reset"]):disabled,
+.modal-content .btn:disabled{opacity:.58;cursor:not-allowed}
+#sysmainpanel .btn-primary,.modal-content .btn-primary{background:#1559d5;border-color:#1559d5;color:#fff}
+#sysmainpanel .btn-primary:hover,.modal-content .btn-primary:hover{background:#1048b5;border-color:#1048b5}
+#sysmainpanel .btn-success,.modal-content .btn-success{background:#087d6d;border-color:#087d6d;color:#fff}
+#sysmainpanel .btn-success:hover,.modal-content .btn-success:hover{background:#066455;border-color:#066455}
+#sysmainpanel .btn-danger,.modal-content .btn-danger{background:#bb3448;border-color:#bb3448;color:#fff}
+#sysmainpanel .btn-danger:hover,.modal-content .btn-danger:hover{background:#982637;border-color:#982637}
+#sysmainpanel .btn-secondary,.modal-content .btn-secondary{background:#536c8b;border-color:#536c8b;color:#fff}
+#sysmainpanel .btn-info,.modal-content .btn-info{background:#087c99;border-color:#087c99;color:#fff}
+#sysmainpanel .btn-warning,.modal-content .btn-warning{background:#f3bd4f;border-color:#e6ab35;color:#332200}
+#sysmainpanel .btn-light,.modal-content .btn-light{background:#edf3fb;border-color:#cbd9e9;color:#20466f}
+#sysmainpanel .btn-link,.modal-content .btn-link{color:#1559b5}
+}
