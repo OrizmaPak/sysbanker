@@ -10,7 +10,8 @@ if (!isset($_SESSION["username"])) {
   </div>
 </div>');
 }
-echo '<h4 class="text-left">Dashboard</h4>
+$name = htmlspecialchars($_SESSION['firstname'] ?? 'there', ENT_QUOTES, 'UTF-8');
+echo '<section class="dashboard-intro"><div><span class="dashboard-eyebrow">OVERVIEW</span><h2>Welcome back, ' . $name . '</h2><p>Your banking activity at a glance.</p></div><span class="dashboard-date"><i class="fa fa-calendar-o"></i> ' . date('l, j F Y') . '</span></section><h4 class="dashboard-section-title">Portfolio overview</h4>
       <div class="row mx-auto sb-summary">
         <div class="col-lg-4 col-md-6 ">
           <div class="mx-1 my-2 d-flex shadow bg-white dashboard-card" style="min-height: 120px;">

@@ -234,3 +234,30 @@ body.nav-compact .profile-details,body.nav-compact .location-switcher{display:no
 .btn-danger:hover,#sysmainpanel .btn-danger:hover,.modal-content .btn-danger:hover,#sysmainpanel #uploadfromexcelbtn:hover{background-color:#893d49;border-color:#893d49;color:#fff}
 .btn-danger:active,#sysmainpanel .btn-danger:active,.modal-content .btn-danger:active{background-color:#75323e!important;border-color:#75323e!important}
 }
+
+@media screen {
+.dashboard-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:26px 30px;margin:8px 0 24px;border-radius:18px;background:radial-gradient(circle at 90% 120%,#ffffff1c 0 90px,transparent 91px 125px,#ffffff0d 126px 175px,transparent 176px),linear-gradient(115deg,#123768,#285f9e);color:#fff}
+.dashboard-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:#bde6ff}
+.dashboard-intro h2{margin:8px 0 4px;font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.035em}
+.dashboard-intro p{margin:0;color:#dcecff;font-size:14px}
+.dashboard-date{white-space:nowrap;color:#e2efff;font-size:13px}
+.dashboard-date i{margin-right:5px}
+#sysmainpanel .dashboard-section-title{font-size:18px;margin:0 5px 10px;font-weight:700;color:#1b3d65}
+.sb-summary{margin-bottom:26px}
+#sysmainpanel .dashboard-card{min-height:132px!important;border-radius:16px!important;padding:16px;gap:12px;box-shadow:0 5px 18px #16365c0c!important}
+#sysmainpanel .dashboard-card .card-icon{display:grid;place-items:center;width:54px;height:54px;background:#e7f0fc!important;color:#356aa6}
+#sysmainpanel .dashboard-card .card-icon i{color:#356aa6!important;font-size:22px!important}
+#sysmainpanel .sb-summary>div:nth-child(3) .card-icon{background:#fff1e6!important}
+#sysmainpanel .sb-summary>div:nth-child(3) .card-icon i{color:#a96637!important}
+#sysmainpanel .sb-summary>div:nth-child(4) .card-icon{background:#e3f5f0!important}
+#sysmainpanel .sb-summary>div:nth-child(4) .card-icon i{color:#18806d!important}
+#sysmainpanel .dashboard-card h6{font-size:13px;letter-spacing:.025em;color:#506a89}
+#sysmainpanel .dashboard-card strong{color:#173b68}
+#sysmainpanel .dashboard-card a{color:#285d98!important;text-decoration:none}
+#sysmainpanel .dashboard-card a:hover{text-decoration:underline}
+#sysmainpanel .dashboard-card [style*="2.5rem"]{font-size:2rem!important;font-weight:700!important;color:#173b68}
+.dashboard-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 5px 24px}
+#sysmainpanel .dashboard-chart{padding:20px;min-width:0}
+}
+@media screen and (max-width:1000px){.dashboard-charts{grid-template-columns:1fr}}
+@media screen and (max-width:575px){.dashboard-intro{align-items:flex-start;flex-direction:column;padding:22px;margin-bottom:18px}.dashboard-date{font-size:12px}.sb-summary{margin-bottom:18px}}
