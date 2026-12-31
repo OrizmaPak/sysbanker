@@ -14,6 +14,8 @@ include 'scripts/FunctionsPage.php';
   <title>Sign in · Sysbanker EE</title>
   <link rel="stylesheet" href="css/fontawesome/css/font-awesome.min.css">
   <link rel="stylesheet" href="css/login.css?v=2">
+  <link rel="stylesheet" href="css/seasonal.css?v=1">
+  <script src="js/seasonal.js?v=1"></script>
 </head>
 <body>
 <main id="divlogincontainer">

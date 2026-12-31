@@ -1,0 +1,95 @@
+/* Decorative only: the date gate lives in seasonal.js and never changes app data. */
+@media screen {
+  .festive-season .navbar.fixed-top {
+    background: linear-gradient(105deg, #103965, #145b9c 58%, #1468bd)!important;
+    box-shadow: 0 3px 16px #07244d38!important;
+  }
+  .festive-season .navbar.fixed-top::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    left: 0; right: 0; bottom: -4px;
+    height: 9px;
+    background-image: radial-gradient(circle, #f8df92 0 2px, transparent 3px), radial-gradient(circle, #89d9e7 0 2px, transparent 3px), radial-gradient(circle, #df9ca4 0 2px, transparent 3px);
+    background-size: 72px 9px;
+    background-position: 0 0, 24px 0, 48px 0;
+    opacity: .85;
+    animation: festive-twinkle 3.6s ease-in-out infinite alternate;
+  }
+  .festive-season .sidebar {
+    background: radial-gradient(circle at 20% 7%, #4184a92c, transparent 27%), linear-gradient(165deg, #103b60, #092743 75%)!important;
+  }
+  .festive-season .sb-brand b { color: #ffe2a4; }
+  .festive-season .dashboard-intro {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 90% 120%, #ffffff1c 0 90px, transparent 91px 125px, #ffffff0d 126px 175px, transparent 176px), linear-gradient(115deg, #103c69, #216b91)!important;
+  }
+  .festive-season .dashboard-intro::before {
+    content: "";
+    position: absolute;
+    right: 16%; bottom: -3px;
+    width: 160px; height: 140px;
+    pointer-events: none;
+    opacity: .8;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 140'%3E%3Cpath d='M80 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z' fill='%23ffe4a8'/%3E%3Cpath d='M80 23L48 66h15l-25 31h18l-25 30h98l-25-30h18L97 66h15z' fill='%2369c4b8' fill-opacity='.56'/%3E%3Cpath d='M50 89c20 14 43 14 60 0M42 116c24 12 53 13 76 0' fill='none' stroke='%23fce1a4' stroke-opacity='.9' stroke-width='2'/%3E%3Cg fill='%23fff0d2'%3E%3Ccircle cx='78' cy='48' r='3'/%3E%3Ccircle cx='64' cy='78' r='3'/%3E%3Ccircle cx='95' cy='81' r='3'/%3E%3Ccircle cx='79' cy='103' r='3'/%3E%3C/g%3E%3Cpath d='M73 127h14v13H73z' fill='%23ffe4a8' fill-opacity='.65'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  }
+  .festive-season .dashboard-intro::after,
+  .festive-season .brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #fff 0 1.5px, transparent 2px), radial-gradient(circle, #d7f5ff 0 1px, transparent 1.8px), radial-gradient(circle, #fff 0 1px, transparent 1.8px);
+    background-size: 145px 130px, 101px 110px, 190px 160px;
+    background-position: 18px 15px, 48px 36px, 86px 10px;
+    opacity: .5;
+    animation: festive-snow 28s linear infinite;
+  }
+  .festive-season .dashboard-intro > * { position: relative; z-index: 1; }
+  .festive-season .dashboard-eyebrow { color: #ffe3a3; }
+  .festive-season .dashboard-intro .dashboard-eyebrow::after {
+    content: "  ✦  SEASON’S GREETINGS";
+    color: #d6f6ef;
+    letter-spacing: .11em;
+  }
+  .festive-season .brand {
+    background: radial-gradient(ellipse at 90% 75%, #368cb0, transparent 66%), linear-gradient(145deg, #09244f, #145e9a);
+  }
+  .festive-season .brand::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0; right: 6%;
+    width: 145px; height: 125px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 125'%3E%3Cpath d='M28 0v43M72 0v69M115 0v35' stroke='%23e9dfc8' stroke-opacity='.65'/%3E%3Ccircle cx='28' cy='55' r='12' fill='%23f4cf86' fill-opacity='.85'/%3E%3Ccircle cx='72' cy='84' r='15' fill='%2394d8d1' fill-opacity='.85'/%3E%3Ccircle cx='115' cy='48' r='13' fill='%23e0a4aa' fill-opacity='.85'/%3E%3Cpath d='M22 51c2-4 5-5 8-5M64 79c2-5 6-7 10-7M108 43c2-4 5-5 8-5' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") top right / contain no-repeat;
+  }
+  .festive-season .brand strong, .festive-season .brand .intro { position: relative; z-index: 1; }
+  .festive-season .brand .intro::after {
+    content: "✦  SEASON’S GREETINGS";
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 14px;
+    border: 1px solid #d9f4e15e;
+    border-radius: 999px;
+    background: #ffffff12;
+    color: #fff1cf;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+  }
+  .festive-season .brand svg { filter: saturate(.85) brightness(1.05); }
+  @keyframes festive-twinkle { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes festive-snow { from { background-position: 18px 15px, 48px 36px, 86px 10px; } to { background-position: 38px 145px, 34px 146px, 116px 170px; } }
+  @media (max-width: 700px) {
+    .festive-season .dashboard-intro::before { right: 8px; width: 100px; opacity: .35; }
+    .festive-season .brand::before { right: 3%; width: 85px; height: 70px; opacity: .8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .festive-season .navbar.fixed-top::after,
+    .festive-season .dashboard-intro::after,
+    .festive-season .brand::after { animation: none; }
+  }
+}
