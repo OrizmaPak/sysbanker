@@ -108,6 +108,7 @@ body.bg-light{background:#f2f6fc!important;color:var(--ink);font:15px/1.5 "Segoe
 .left-nav-items .btn{width:40px;height:40px;padding:0!important;border-radius:11px;display:inline-flex;align-items:center;justify-content:center}
 .left-nav-items .btn i{font-size:18px!important}
 .left-nav-items .dropdown-toggle{width:40px;background:#ffffff12;border:1px solid #ffffff1c}
+.left-nav-items .btn-group > .dropdown-toggle[title="User Account"]{border-radius:0 11px 11px 0}
 .left-nav-items .dropdown-toggle:after{margin-left:3px;border-top-width:4px;border-right-width:4px;border-left-width:4px;color:#b8d6f5}
 .left-nav-items .btn[title="Search"] i{color:#9ed7ff!important}
 .left-nav-items #notification-btn i{color:#ffd28b!important}
