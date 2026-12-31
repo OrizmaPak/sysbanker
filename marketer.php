@@ -3,6 +3,14 @@ if (empty($canViewMarketer) || empty($_SESSION['username'])) {
     http_response_code(403);
     exit;
 }
+$depositReference = '';
+if ($canPostMarketer) {
+    $organisation = getOrganisationInfo();
+    $depositPrefix = is_array($organisation) ? trim((string) ($organisation['customertransaction_prefix'] ?? '')) : '';
+    if ($depositPrefix !== '') {
+        $depositReference = $depositPrefix . '-' . date('YmdHis') . '-' . rand(1000, 9999);
+    }
+}
 $reportMarketers = [];
 $marketerListAvailable = true;
 if ($canViewDeposits && $isSuperadmin) {
@@ -26,6 +34,7 @@ if ($canViewDeposits && $isSuperadmin) {
       <h2>Post Deposit</h2>
       <p>Verify the customer account and review the details before submitting.</p>
       <form id="deposit-entry" autocomplete="off">
+        <input type="hidden" name="reference" id="deposit-reference" value="<?= htmlspecialchars($depositReference, ENT_QUOTES, 'UTF-8') ?>">
         <div class="deposit-fields">
           <label>Customer account number<input class="form-control" name="customeraccountnumber" id="deposit-account" required placeholder="Enter account number"></label>
           <label>Customer account name<input class="form-control" name="customeraccountname" id="deposit-name" readonly required placeholder="Verified account name"></label>
