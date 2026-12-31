@@ -31,7 +31,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
   <link rel="stylesheet" href="css/workspace.css?v=17" />
-  <link rel="stylesheet" href="css/seasonal.css?v=2" />
+  <link rel="stylesheet" href="css/seasonal.css?v=3" />
   <script src="js/seasonal.js?v=1"></script>
 </head>
 
@@ -71,7 +71,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
       </button>
     </div>
     <div class="text-white font-weight-bold">
-      <h5 class="sb-brand"><i class="fa fa-bank" aria-hidden="true"></i> <span class="sb-brand-name">Sysbanker</span> <b>EE</b></h5>
+      <h5 class="sb-brand"><i class="fa fa-bank" aria-hidden="true"></i> <span class="sb-brand-name"><span class="sb-brand-letter">S</span>ysbanker</span> <b>EE</b></h5>
     </div>
     <div class="left-nav-items">
       <div class="btn-group">
