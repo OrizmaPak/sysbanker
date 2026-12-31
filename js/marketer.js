@@ -11,8 +11,10 @@
       if (button.dataset.page === page) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     }
-    workspace.querySelector('#post-panel').hidden = page !== 'post';
-    workspace.querySelector('#view-panel').hidden = page !== 'view';
+    const post = workspace.querySelector('#post-panel');
+    const view = workspace.querySelector('#view-panel');
+    if (post) post.hidden = page !== 'post';
+    if (view) view.hidden = page !== 'view';
     if (document.querySelector('.sidebar.expand')) toggleSidebar();
   }
 
@@ -22,7 +24,7 @@
       if (button) showPage(button.dataset.page);
     });
   }
-  entry.addEventListener('submit', event => {
+  if (entry) entry.addEventListener('submit', event => {
     event.preventDefault();
     review.querySelector('#review-account').textContent = 'Account ' + entry.querySelector('#deposit-account').value;
     review.querySelector('#review-amount').textContent = money.format(entry.querySelector('#deposit-amount').valueAsNumber);
@@ -31,12 +33,10 @@
     review.hidden = false;
     review.querySelector('#edit-deposit').focus();
   });
-  review.querySelector('#edit-deposit').addEventListener('click', () => {
+  if (review) review.querySelector('#edit-deposit').addEventListener('click', () => {
     review.hidden = true;
     entry.hidden = false;
     entry.querySelector('input').focus();
   });
-  const open = document.getElementById('open-marketer-dashboard');
-  if (open) open.addEventListener('click', () => showPage('post'));
-  if (document.currentScript.dataset.autoOpen === '1') showPage('post');
+
 })();

@@ -7,8 +7,12 @@ if (!isset($_SESSION["username"]) || $_SESSION["username"] == null) {
   exit;
 }
 $isSuperadmin = strcasecmp(trim($_SESSION['username'] ?? ''), 'superadmin@gmail.com') === 0;
-$canViewMarketer = $isSuperadmin || strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
 $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
+$permissionData = getUserPermissions($_SESSION['username']);
+$access = array_map('trim', explode(',', $permissionData['userpermissions'] ?? ''));
+$canPostMarketer = $isSuperadmin || in_array('MARKETER POST DEPOSIT', $access, true);
+$canViewDeposits = $isSuperadmin || in_array('MARKETER VIEW DEPOSITS', $access, true);
+$canViewMarketer = $canPostMarketer || $canViewDeposits;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,7 +30,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=7" />
+  <link rel="stylesheet" href="css/workspace.css?v=8" />
 </head>
 
 <body class="bg-light">
@@ -68,7 +72,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
       <h5 class="sb-brand"><i class="fa fa-bank" aria-hidden="true"></i> Sysbanker <b>EE</b></h5>
     </div>
     <div class="left-nav-items">
-      <div class="btn-group <?= $isMarketer ? 'd-none' : '' ?>">
+      <div class="btn-group">
         <button class="btn btn-transparent text-white" title="Search" aria-label="Search" onclick="toggleSearch()">
           <i class="fa fa-search"></i>
         </button>
@@ -83,9 +87,7 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
           <i class="fa fa-user text-white"></i>
         </button>
         <?php
-        // get permissions for this user's role
-        $access = $isMarketer ? "" : getUserPermissions($_SESSION["username"])['userpermissions'];
-        $access = explode(",", $access);
+        // Permissions are loaded from the signed-in user's backend record.
         ?>
         <div class="dropdown-menu dropdown-menu-right account-menu"><div class="account-heading">Account</div>
           <?php if ($_SESSION['userrole'] == "Admin") { ?><a class="dropdown-item px-1" id="manageuser" name="manageuser" style="cursor: pointer;"><i class="fa fa-user-plus"></i>&nbsp;User</a><?php } ?>
@@ -127,16 +129,19 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
             </div>
           </div>
         <?php endif; ?>
-        <?php if ($isMarketer): ?>
-          <nav class="deposit-nav" aria-label="Marketer">
-            <button data-page="post"><i class="fa fa-plus-circle"></i> Post Deposit</button>
-            <button data-page="view"><i class="fa fa-list-alt"></i> View Deposits</button>
+        <?php if ($canViewMarketer): ?>
+        <div class="marketer-module" role="tablist">
+          <div class="card-header" role="tab"><a class="d-flex justify-content-between" data-toggle="collapse" href="#marketer-deposit-nav" aria-expanded="false" aria-controls="marketer-deposit-nav"><p class="text-white"><i class="fa fa-chevron-right"></i> Marketer Deposits</p><i class="fa fa-briefcase text-white p-1"></i></a></div>
+          <nav class="deposit-nav collapse" id="marketer-deposit-nav" aria-label="Marketer Deposits">
+            <?php if ($canPostMarketer): ?><button type="button" data-page="post"><i class="fa fa-plus-circle"></i> Post Deposit</button><?php endif; ?>
+            <?php if ($canViewDeposits): ?><button type="button" data-page="view"><i class="fa fa-list-alt"></i> View Deposits</button><?php endif; ?>
           </nav>
-        <?php else: ?>
-        <?php if ($isSuperadmin): ?><div class="superadmin-marketer"><button type="button" id="open-marketer-dashboard" title="Marketer dashboard"><i class="fa fa-users" aria-hidden="true"></i><span>Marketer dashboard</span></button></div><?php endif; ?>
-        <div>
-          <li id="dashboard" class="currentnav" name="overview" style="font-size: 14px;">&nbsp;&nbsp;&nbsp;Dashboard&nbsp;<i class="fa fa-tachometer pull-right mr-3" style="font-size: 16px;"></i></li>
         </div>
+        <?php endif; ?>
+
+        <?php if (!$isMarketer): ?><div>
+          <li id="dashboard" class="currentnav" name="overview" style="font-size: 14px;">&nbsp;&nbsp;&nbsp;Dashboard&nbsp;<i class="fa fa-tachometer pull-right mr-3" style="font-size: 16px;"></i></li>
+        </div><?php endif; ?>
 
         <div id="section14" role="tablist" aria-multiselectable="true">
 
@@ -455,7 +460,6 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
             <?php if (in_array("TOGGLE ACCOUNT STATUS", $access)) { ?><li id="toggleaccountstatus" name="toggleaccountstatus"><i class="fa fa-square"></i>&nbsp;Toggle&nbsp;Account&nbsp;Status</li><?php } ?>
           </div>
         </div>
-        <?php endif; ?>
       </div>
       <div class="text-center font-weight-bold pt-1" style="font-size: 13px;">
         <img alt="" onerror="this.hidden=true" src="images/logos/<?= getOrganisationInfo()["logo"] ?>" width="20px" height="20px" />
@@ -463,14 +467,14 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
       </div>
     </div>
     <div class="main mt-4 mb-2 mx-0 container-fluid" id="sysmainpanel">
-      <div class="row" style="margin-top: calc(50vh - 150px);">
+      <?php if ($isMarketer): ?><div class="marketer-start"><h3>Welcome</h3><p>Select an available option from the navigation.</p></div><?php else: ?><div class="row" style="margin-top: calc(50vh - 150px);">
         <div class="col-md-6 mx-auto">
           <div class="progress">
             <div class="progress-bar progress-bar-striped bg-info progress-bar-animated" role="progressbar" style="width: 100%"></div>
           </div>
           <div class="text-center">Initializing...</div>
         </div>
-      </div>
+      </div><?php endif; ?>
     </div>
     <div class="hide" id="footpanel-wrapper" style="position: relative;">
       <div class="footer-container shadow-lg p-2 text-capitalize font-weight-bold alert-info">
@@ -546,9 +550,8 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <script src="js/workspace-nav.js"></script>
   <script src="js/user.js"></script>
   <?php if ($canViewMarketer) { include __DIR__ . "/marketer.php"; ?>
-    <script src="js/marketer.js?v=2" data-auto-open="<?= $isMarketer ? '1' : '0' ?>"></script>
+    <script src="js/marketer.js?v=3" ></script>
   <?php } ?>
-  <?php if (!$isMarketer) { ?>
   <script src="js/borrowers.js"></script>
   <script src="js/loans.js"></script>
   <script src="js/repayments.js"></script>
@@ -563,11 +566,10 @@ $isMarketer = strcasecmp(trim($_SESSION['userrole'] ?? ''), 'Marketer') === 0;
   <script src="js/payroll.js"></script>
   <script src="js/accounts.js"></script>
   <script src="js/option_settings.js"></script>
-  <script src="js/administration.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/administration.js?v=2"></script>
+  <script src="js/dashboard.js?v=2"></script>
   <script src="js/budget.js"></script>
   <script src="js/search.js"></script>
-  <?php } ?>
 </body>
 
 </html>

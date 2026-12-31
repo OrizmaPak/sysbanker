@@ -6,16 +6,8 @@ if (empty($canViewMarketer) || empty($_SESSION['username'])) {
 ?>
 <template id="deposit-workspace">
   <section class="deposits">
-    <header class="welcome">
-      <small>MARKETER DASHBOARD</small>
-      <h1>Welcome, <?= htmlspecialchars($_SESSION['firstname'], ENT_QUOTES, 'UTF-8') ?></h1>
-      <span><i class="fa fa-calendar"></i> <?= date('l, j F Y') ?></span>
-    </header>
-    <div class="deposit-actions">
-      <button data-page="post"><i class="fa fa-plus-circle"></i><span>Post Deposit<small>Prepare a deposit for review</small></span><i class="fa fa-angle-right"></i></button>
-      <button data-page="view"><i class="fa fa-list-alt"></i><span>View Deposits<small>Check your deposit history</small></span><i class="fa fa-angle-right"></i></button>
-    </div>
-    <section class="deposit-card" id="post-panel">
+    <div class="marketer-page-label">MARKETER DEPOSITS</div>
+    <?php if ($canPostMarketer): ?><section class="deposit-card" id="post-panel">
       <h2>Post Deposit</h2>
       <p>Preview only. Posting is currently unavailable.</p>
       <form id="deposit-entry" autocomplete="off">
@@ -33,10 +25,12 @@ if (empty($canViewMarketer) || empty($_SESSION['username'])) {
         <button class="btn btn-link" id="edit-deposit">Edit details</button>
       </div>
     </section>
-    <section class="deposit-card" id="view-panel" hidden>
+    <?php endif; ?>
+    <?php if ($canViewDeposits): ?><section class="deposit-card" id="view-panel" hidden>
       <h2>View Deposits</h2>
       <div class="history-empty"><i class="fa fa-history"></i><h3>Deposit history unavailable</h3>
       <p>Your deposit records aren’t connected yet.</p></div>
     </section>
+    <?php endif; ?>
   </section>
 </template>

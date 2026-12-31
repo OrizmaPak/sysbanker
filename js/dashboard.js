@@ -345,10 +345,10 @@ function setApprovalResponseValues(reference, status, which) {
 }
 
 const dashboard = document.getElementById("dashboard");
-dashboard.addEventListener("click", e => {loadDashboard2()});
+if (dashboard) dashboard.addEventListener("click", e => {loadDashboard2()});
 
 document.addEventListener("DOMContentLoaded", () => {
-    loadDashboard();
+    if (dashboard) loadDashboard();
     getNotifications();
     
     const confirmbtn = document.getElementById("confirm-btn");

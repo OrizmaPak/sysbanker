@@ -1,3 +1,38 @@
+function groupPermissionControls() {
+  const columns = ['permissionrows', 'permissionrows2', 'permissionrows3'].map(id => document.getElementById(id));
+  const controls = columns.flatMap(column => [...column.querySelectorAll('.custom-control')]);
+  const groups = [
+    ['Marketer Deposits', /^(MARKETER POST DEPOSIT|MARKETER VIEW DEPOSITS)$/],
+    ['Borrowers & collateral', /BORROWER|GUARANTOR|DIRECTOR|COLLATERAL/],
+    ['Loans & repayments', /LOAN|REPAYMENT|PRINCIPAL|ARREARS|MATURITY|LATE/],
+    ['Collections', /COLLECTION/],
+    ['Savings & current accounts', /SAVINGS?|CURRENT ACCOUNT/],
+    ['Transactions & cash', /TRANSACTION|CASHIER|CASH |TILL|CUSTOMER BALANCE|CUSTOMER STATEMENT/],
+    ['Fixed & memorandum accounts', /FIXED ACCOUNT|MEMORANDUM/],
+    ['Inventory & sales', /INVENTORY|SALES|STOCK|SUPPLIER|RECIPIENT/],
+    ['Payroll & personnel', /PAYROLL|PERSONNEL/],
+    ['Accounting & reports', /GL ACCOUNT|GL |BALANCE SHEET|TRIAL BALANCE|INCOME STATEMENT|CREDIT BUREAU|CBN REPORT|BUDGET/],
+    ['Assets & interbank', /ASSET|INTERBANK/]
+  ];
+  columns.forEach(column => { column.textContent = ''; });
+  const sections = new Map();
+  controls.forEach(control => {
+    const permission = control.querySelector('input.permission');
+    if (!permission) return;
+    const name = (groups.find(([, pattern]) => pattern.test(permission.value)) || ['Other permissions'])[0];
+    if (!sections.has(name)) {
+      const section = document.createElement('section');
+      section.className = 'permission-group';
+      const heading = document.createElement('h5');
+      heading.textContent = name;
+      section.appendChild(heading);
+      columns[sections.size % columns.length].appendChild(section);
+      sections.set(name, section);
+    }
+    sections.get(name).appendChild(control);
+  });
+}
+
 const patterns = {
   number: /^[0-9]+$/,
   string: /[a-zA-Z0-9]{2,}/,
@@ -547,6 +582,7 @@ async function openPermissionsTab() {
 }
 
 async function openRolePermissionSettings() {
+  let existingPermissions = [];
   document.getElementById("sysmainpanel").innerHTML = await httpRequest("permissionsettings.php");
 
   const array1 = [
@@ -627,6 +663,8 @@ async function openRolePermissionSettings() {
   ];
 
   const array3 = [
+    "MARKETER POST DEPOSIT",
+    "MARKETER VIEW DEPOSITS",
     "SALES REPAYMENT",
     "PAYMENT SCHEDULE",
     "OD INTEREST",
@@ -694,6 +732,7 @@ async function openRolePermissionSettings() {
     document.getElementById("permissionrows").innerHTML = template;
     document.getElementById("permissionrows2").innerHTML = template2;
     document.getElementById("permissionrows3").innerHTML = template3;
+    groupPermissionControls();
   })();
 
   async function loadPermissions(role) {
@@ -702,7 +741,8 @@ async function openRolePermissionSettings() {
 
     document.getElementById("confirmpermissions").classList.remove("hide");
     const result = await httpJsonRequest("scripts/loadpermissionsscript.php", params);
-    const rolepermissions = result.access.split(",");
+    const rolepermissions = (result.access || "").split(",").map(value => value.trim()).filter(Boolean);
+    existingPermissions = rolepermissions;
     document.getElementById("confirmpermissions").classList.add("hide");
 
     let template = "";
@@ -754,6 +794,7 @@ async function openRolePermissionSettings() {
     document.getElementById("permissionrows").innerHTML = template;
     document.getElementById("permissionrows2").innerHTML = template2;
     document.getElementById("permissionrows3").innerHTML = template3;
+    groupPermissionControls();
   }
 
   function getPermissionsParam() {
@@ -767,6 +808,10 @@ async function openRolePermissionSettings() {
         checkedpermissions += checkedpermissions === "" ? permission.value : `,${permission.value}`;
       }
     });
+
+    const knownPermissions = new Set([...permissions].map(permission => permission.value));
+    const unknownPermissions = existingPermissions.filter(permission => !knownPermissions.has(permission));
+    checkedpermissions = [checkedpermissions, ...unknownPermissions].filter(Boolean).join(",");
 
     params.append("role", role[role.selectedIndex].value);
     params.append("access", checkedpermissions);
@@ -839,6 +884,7 @@ async function openRolePermissionSettings() {
 }
 
 async function openUserPermissionSettings() {
+  let existingPermissions = [];
   document.getElementById("sysmainpanel").innerHTML = await httpRequest("userpermissionsettings.php");
   const backbtn = document.getElementById("backbtn");
 
@@ -922,6 +968,8 @@ async function openUserPermissionSettings() {
   ];
 
   const array3 = [
+    "MARKETER POST DEPOSIT",
+    "MARKETER VIEW DEPOSITS",
     "SALES REPAYMENT",
     "PAYMENT SCHEDULE",
     "OD INTEREST",
@@ -989,6 +1037,7 @@ async function openUserPermissionSettings() {
     document.getElementById("permissionrows").innerHTML = template;
     document.getElementById("permissionrows2").innerHTML = template2;
     document.getElementById("permissionrows3").innerHTML = template3;
+    groupPermissionControls();
   })();
 
   async function loadPermissions(role) {
@@ -1049,6 +1098,7 @@ async function openUserPermissionSettings() {
     document.getElementById("permissionrows").innerHTML = template;
     document.getElementById("permissionrows2").innerHTML = template2;
     document.getElementById("permissionrows3").innerHTML = template3;
+    groupPermissionControls();
   }
 
   function getPermissionsParam() {
@@ -1062,6 +1112,10 @@ async function openUserPermissionSettings() {
         checkedpermissions += checkedpermissions === "" ? permission.value : `,${permission.value}`;
       }
     });
+
+    const knownPermissions = new Set([...permissions].map(permission => permission.value));
+    const unknownPermissions = existingPermissions.filter(permission => !knownPermissions.has(permission));
+    checkedpermissions = [checkedpermissions, ...unknownPermissions].filter(Boolean).join(",");
 
     params.append("username", role[role.selectedIndex].value);
     params.append("permissions", checkedpermissions);
