@@ -30,7 +30,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=8" />
+  <link rel="stylesheet" href="css/workspace.css?v=9" />
 </head>
 
 <body class="bg-light">
@@ -484,22 +484,14 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
     </div>
   </div>
   <div class="overlay hide" onclick="toggleSidebar()"></div>
-  <div class="loader-container hide">
+  <div class="loader-container hide" role="status" aria-live="polite" aria-label="Loading, please wait">
     <div class="overlay-loader">
-      <div class="lds-spinner">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
+      <div class="loading-orbit" aria-hidden="true">
+        <div class="loading-orbit-ring"></div>
+        <div class="loading-orbit-core"><i class="fa fa-bank"></i></div>
       </div>
+      <div class="loading-title">Just a moment</div>
+      <div class="loading-subtitle">Loading your workspace<span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
     </div>
   </div>
   <div class="search-navbar bg-light">
