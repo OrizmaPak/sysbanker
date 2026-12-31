@@ -263,6 +263,36 @@ body.nav-compact .profile-details,body.nav-compact .location-switcher{display:no
 #sysmainpanel .dashboard-card a{color:#285d98!important;text-decoration:none}
 #sysmainpanel .dashboard-card a:hover{text-decoration:underline}
 #sysmainpanel .dashboard-card [style*="2.5rem"]{font-size:2rem!important;font-weight:700!important;color:#173b68}
+/* Portfolio cards */
+#sysmainpanel .sb-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 5px 28px!important}
+#sysmainpanel .sb-summary>div:not(.d-none){padding:0;max-width:none;width:auto;min-width:0}
+#sysmainpanel .sb-summary .dashboard-card{--card-accent:#4e82c6;position:relative;display:block!important;overflow:hidden;height:100%;min-height:190px!important;margin:0!important;padding:21px!important;border:1px solid #dce8f5!important;border-radius:18px!important;background:linear-gradient(155deg,#fff 65%,#f7faff)!important;box-shadow:0 8px 24px #254c7910!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#sysmainpanel .sb-summary .dashboard-card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;background:var(--card-accent);border-radius:0 0 4px 4px;opacity:.7}
+#sysmainpanel .sb-summary .dashboard-card:hover{transform:translateY(-3px);border-color:#c2d6ee!important;box-shadow:0 14px 28px #204f8220!important}
+#sysmainpanel .sb-summary>div:nth-child(2) .dashboard-card{--card-accent:#7783ca}
+#sysmainpanel .sb-summary>div:nth-child(3) .dashboard-card{--card-accent:#dd9b6a}
+#sysmainpanel .sb-summary>div:nth-child(4) .dashboard-card{--card-accent:#4aab99}
+#sysmainpanel .sb-summary>div:nth-child(5) .dashboard-card{--card-accent:#5b9ebc}
+#sysmainpanel .sb-summary .dashboard-card .card-icon{position:absolute;right:18px;top:19px;width:43px;height:43px;border-radius:13px;background:#edf4fd!important}
+#sysmainpanel .sb-summary .dashboard-card .card-icon i{font-size:18px!important;min-width:0!important;padding:0!important}
+#sysmainpanel .sb-summary>div:nth-child(2) .card-icon{background:#f0f0fc!important}
+#sysmainpanel .sb-summary>div:nth-child(2) .card-icon i{color:#6d77b6!important}
+#sysmainpanel .sb-summary>div:nth-child(3) .card-icon{background:#fff3ea!important}
+#sysmainpanel .sb-summary>div:nth-child(4) .card-icon{background:#e8f7f2!important}
+#sysmainpanel .sb-summary>div:nth-child(5) .card-icon{background:#eaf5f9!important}
+#sysmainpanel .sb-summary>div:nth-child(5) .card-icon i{color:#4a8ca9!important}
+#sysmainpanel .sb-summary .dashboard-card>.w-75{width:100%!important;padding:0!important}
+#sysmainpanel .sb-summary .dashboard-card>.w-75>h6:first-child{text-align:left!important;min-height:44px;margin:1px 48px 14px 0;font-size:12px;line-height:1.4;letter-spacing:.08em;font-weight:700;color:#58718f}
+#sysmainpanel .sb-summary .dashboard-card .justify-content-between{align-items:center;gap:8px;flex-wrap:nowrap!important;padding:4px 0;border-bottom:1px solid #edf2f8}
+#sysmainpanel .sb-summary .dashboard-card .justify-content-between:last-child{border-bottom:0}
+#sysmainpanel .sb-summary .dashboard-card .justify-content-between h6{margin:0!important;font-size:13px;letter-spacing:0;color:#6a8099}
+#sysmainpanel .sb-summary .dashboard-card .justify-content-between strong{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#sysmainpanel .sb-summary .dashboard-card .justify-content-center{justify-content:flex-start!important;margin-top:8px}
+#sysmainpanel .sb-summary .dashboard-card .justify-content-center h6{font-size:clamp(26px,2.2vw,34px)!important;line-height:1.1;font-variant-numeric:tabular-nums}
+#sysmainpanel .sb-summary .dashboard-card a:hover{color:#124d9b!important}
+@media screen and (max-width:1450px){#sysmainpanel .sb-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:800px){#sysmainpanel .sb-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:480px){#sysmainpanel .sb-summary{grid-template-columns:1fr}#sysmainpanel .sb-summary .dashboard-card{min-height:160px!important}}
 .dashboard-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 5px 24px}
 #sysmainpanel .dashboard-chart{padding:20px;min-width:0}
 }
