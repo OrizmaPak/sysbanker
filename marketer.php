@@ -38,7 +38,6 @@ if ($canViewDeposits && $isSuperadmin) {
         <div class="deposit-identity"><div><span>Account photo</span><img id="deposit-photo" src="images/assets/placeholder_user_image.jpg" alt="Customer account photo"></div><div><span>Account signature</span><img id="deposit-signature" src="images/assets/placeholder_signature.png" alt="Customer account signature"></div></div>
         <label>Description<input class="form-control" name="depositdescription" id="deposit-note" maxlength="150" required placeholder="Enter description"></label>
         <button class="btn btn-primary" type="submit" name="action" value="YES">Submit Deposit</button>
-        <button class="btn btn-outline-primary" type="submit" name="action" value="NO">Send For Approval</button>
         <button class="btn btn-link" type="reset">Clear</button>
       </form>
       <div id="deposit-review" hidden>
