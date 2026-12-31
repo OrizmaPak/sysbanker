@@ -30,7 +30,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=15" />
+  <link rel="stylesheet" href="css/workspace.css?v=16" />
   <link rel="stylesheet" href="css/seasonal.css?v=2" />
   <script src="js/seasonal.js?v=1"></script>
 </head>
@@ -541,7 +541,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <script src="js/moment.js"></script>
   <script src="js/inputformatter.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/workspace-nav.js?v=2"></script>
+  <script src="js/workspace-nav.js?v=3"></script>
   <script src="js/user.js"></script>
   <?php if ($canViewMarketer) { include __DIR__ . "/marketer.php"; ?>
     <script src="js/marketer-report.js?v=3"></script>

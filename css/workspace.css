@@ -6,6 +6,7 @@ body.bg-light{background:#f2f6fc!important;color:var(--ink);font:15px/1.5 "Segoe
 .sb-brand b{color:#99e6ff}
 .sb-brand i{margin-right:7px}
 .sb-brand i,.sb-brand-name,.sb-brand b{display:inline-block;transform-origin:center;will-change:auto}
+.sb-brand-letter{display:inline-block;transform-origin:center 85%}
 .navbar .btn:hover{background:#ffffff20}
 .navbar .dropdown-item{color:#16375e;padding:10px 16px!important}
 .navbar .dropdown-menu.bg-primary{background:white!important;min-width:195px}
