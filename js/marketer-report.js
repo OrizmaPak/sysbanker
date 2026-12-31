@@ -48,14 +48,16 @@ function initMarketerReport(workspace) {
     print.disabled = !records.length;
     exportButton.disabled = !records.length;
   }
-  form.addEventListener('input', () => {
+  function invalidateReport() {
     if (!reportEmail) return;
     records = [];
     reportEmail = '';
     page = 1;
     message.textContent = 'Filters changed. Generate the report again to see sample records.';
     render();
-  });
+  }
+  form.addEventListener('input', invalidateReport);
+  form.addEventListener('change', invalidateReport);
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;

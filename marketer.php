@@ -4,6 +4,21 @@ if (empty($canViewMarketer) || empty($_SESSION['username'])) {
     exit;
 }
 $depositPrefix = $canPostMarketer ? (getOrganisationInfo()['customertransaction_prefix'] ?? '') : '';
+$reportMarketers = [];
+$marketerListAvailable = true;
+if ($canViewDeposits && $isSuperadmin) {
+    $usersResult = getUsers();
+    if (isset($usersResult['data']) && is_array($usersResult['data'])) {
+        foreach ($usersResult['data'] as $user) {
+            $username = trim((string) ($user['username'] ?? ''));
+            if (strcasecmp(trim((string) ($user['userrole'] ?? '')), 'Marketer') !== 0 || $username === '') continue;
+            $name = trim(($user['firstname'] ?? '') . ' ' . ($user['lastname'] ?? ''));
+            $reportMarketers[] = ['username' => $username, 'name' => $name];
+        }
+    } else {
+        $marketerListAvailable = false;
+    }
+}
 ?>
 <template id="deposit-workspace">
   <section class="deposits">
@@ -38,7 +53,19 @@ $depositPrefix = $canPostMarketer ? (getOrganisationInfo()['customertransaction_
       <div class="report-heading"><div><div class="report-eyebrow">MARKETER DEPOSITS</div><h2>View Deposits</h2><p>Explore deposit activity using the filters below.</p></div><span class="report-demo-badge">Sample data</span></div>
       <div class="report-notice"><i class="fa fa-info-circle" aria-hidden="true"></i> This preview uses sample records. It is not connected to live deposits.</div>
       <form id="marketer-report-filters" class="report-filters" autocomplete="off">
-        <label>Marketer<input class="form-control" type="email" name="marketer" id="report-marketer" value="<?= htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8') ?>" <?= $isSuperadmin ? '' : 'readonly' ?> required><small><?= $isSuperadmin ? 'Enter the marketer’s email address.' : 'Your signed-in email address.' ?></small></label>
+        <label>Marketer
+          <?php if ($isSuperadmin): ?>
+            <select class="form-control" name="marketer" id="report-marketer" required>
+              <option value=""><?= $marketerListAvailable ? 'Select a marketer' : 'Marketer list unavailable' ?></option>
+              <?php foreach ($reportMarketers as $marketer): ?>
+                <option value="<?= htmlspecialchars($marketer['username'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(($marketer['name'] ? $marketer['name'] . ' — ' : '') . $marketer['username'], ENT_QUOTES, 'UTF-8') ?></option>
+              <?php endforeach; ?>
+            </select>
+            <small><?= !$marketerListAvailable ? 'Unable to load users. Try again later.' : (count($reportMarketers) ? 'Select the marketer to view.' : 'No marketers found.') ?></small>
+          <?php else: ?>
+            <input class="form-control" type="email" name="marketer" id="report-marketer" value="<?= htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8') ?>" readonly required><small>Your signed-in email address.</small>
+          <?php endif; ?>
+        </label>
         <label>Payment method<select class="form-control" name="paymethod" id="report-paymethod"><option value="ALL">All</option><option value="CASH">Cash</option><option value="TRANSFER">Transfer</option></select></label>
         <label>Start date<input class="form-control" type="date" name="startdate" id="report-start" required></label>
         <label>End date<input class="form-control" type="date" name="enddate" id="report-end" required></label>
