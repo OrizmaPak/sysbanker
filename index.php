@@ -30,7 +30,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=13" />
+  <link rel="stylesheet" href="css/workspace.css?v=14" />
 </head>
 
 <body class="bg-light">
@@ -69,7 +69,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
       </button>
     </div>
     <div class="text-white font-weight-bold">
-      <h5 class="sb-brand"><i class="fa fa-bank" aria-hidden="true"></i> Sysbanker <b>EE</b></h5>
+      <h5 class="sb-brand"><i class="fa fa-bank" aria-hidden="true"></i> <span class="sb-brand-name">Sysbanker</span> <b>EE</b></h5>
     </div>
     <div class="left-nav-items">
       <div class="btn-group">
@@ -539,7 +539,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <script src="js/moment.js"></script>
   <script src="js/inputformatter.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/workspace-nav.js"></script>
+  <script src="js/workspace-nav.js?v=2"></script>
   <script src="js/user.js"></script>
   <?php if ($canViewMarketer) { include __DIR__ . "/marketer.php"; ?>
     <script src="js/marketer-report.js?v=3"></script>
