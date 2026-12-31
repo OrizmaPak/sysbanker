@@ -13,10 +13,13 @@
     position: absolute;
     z-index: 0;
     pointer-events: none;
-    right: -26px; bottom: 12px;
-    width: 210px; height: 280px;
-    opacity: .17;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 210'%3E%3Cpath d='M80 9l3 8 9 1-7 6 2 9-7-5-8 5 2-9-7-6 9-1z' fill='%23ffdf9d'/%3E%3Cpath d='M80 29L43 86h17L29 132h17L13 181h134l-33-49h17L100 86h17z' fill='%23a8e6dc'/%3E%3Cpath d='M40 121c25 17 55 17 80 0M27 164c34 16 73 16 106 0' fill='none' stroke='%23fff3d5' stroke-width='2'/%3E%3Cpath d='M71 181h18v24H71z' fill='%23ffe8bf'/%3E%3C/svg%3E") right bottom / contain no-repeat;
+    right: -30px; bottom: 14px;
+    width: 240px; height: 260px;
+    opacity: .38;
+    /* Decorated tree by Darkmoon_Art, Pixabay content license:
+       https://pixabay.com/illustrations/christmas-tree-christmas-baubles-6693315/ */
+    background: url("https://cdn.pixabay.com/photo/2021/10/09/07/37/christmas-tree-6693315_640.png") right bottom / contain no-repeat;
+    animation: festive-tree-glow 7s ease-in-out infinite alternate;
   }
   .festive-season .sidebar::after {
     content: "";
@@ -24,11 +27,11 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: .45;
-    background-image: radial-gradient(circle, #edfaff 0 1.5px, transparent 2px), radial-gradient(circle, #d5f6ff 0 1px, transparent 1.8px), radial-gradient(circle, #fff 0 1px, transparent 1.7px);
-    background-size: 84px 96px, 113px 120px, 67px 80px;
-    background-position: 0 0, 37px 20px, 18px 45px;
-    animation: festive-sidebar-snow 18s linear infinite;
+    opacity: .72;
+    background-image: radial-gradient(ellipse 3px 4px at center, #fff 0, #eefaffbf 30%, #e4f4ff38 65%, transparent 100%), radial-gradient(ellipse 2px 3px at center, #fff 0, #e7f7ffc4 35%, transparent 100%), radial-gradient(ellipse 5px 6px at center, #f8ffffac 0, #ddf4ff3b 45%, transparent 100%), radial-gradient(ellipse 1.5px 2px at center, #fff 0, #ddf4ff99 55%, transparent 100%);
+    background-size: 111px 167px, 73px 131px, 181px 229px, 53px 97px;
+    background-position: 10px 0, 32px 22px, 65px 51px, 15px 41px;
+    animation: festive-natural-snow 18s linear infinite;
   }
   .festive-season .sb-brand b { color: #ffe2a4; }
   .festive-season .dashboard-intro {
@@ -39,11 +42,13 @@
   .festive-season .dashboard-intro::before {
     content: "";
     position: absolute;
-    right: 16%; bottom: -3px;
-    width: 160px; height: 140px;
+    right: 15%; bottom: -8px;
+    width: 205px; height: 160px;
     pointer-events: none;
-    opacity: .8;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 140'%3E%3Cpath d='M80 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z' fill='%23ffe4a8'/%3E%3Cpath d='M80 23L48 66h15l-25 31h18l-25 30h98l-25-30h18L97 66h15z' fill='%2369c4b8' fill-opacity='.56'/%3E%3Cpath d='M50 89c20 14 43 14 60 0M42 116c24 12 53 13 76 0' fill='none' stroke='%23fce1a4' stroke-opacity='.9' stroke-width='2'/%3E%3Cg fill='%23fff0d2'%3E%3Ccircle cx='78' cy='48' r='3'/%3E%3Ccircle cx='64' cy='78' r='3'/%3E%3Ccircle cx='95' cy='81' r='3'/%3E%3Ccircle cx='79' cy='103' r='3'/%3E%3C/g%3E%3Cpath d='M73 127h14v13H73z' fill='%23ffe4a8' fill-opacity='.65'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+    opacity: .86;
+    background: url("https://cdn.pixabay.com/photo/2021/10/09/07/37/christmas-tree-6693315_640.png") center bottom / contain no-repeat;
+    filter: drop-shadow(0 0 9px #ffe1a64a);
+    animation: festive-tree-glow 7s ease-in-out infinite alternate;
   }
   .festive-season .dashboard-intro::after,
   .festive-season .brand::after {
@@ -58,11 +63,11 @@
     animation: festive-snow 28s linear infinite;
   }
   .festive-season .dashboard-intro::after {
-    background-image: radial-gradient(circle, #fff 0 1.8px, transparent 2.4px), radial-gradient(circle, #dcf8ff 0 1.3px, transparent 2px), radial-gradient(circle, #fff 0 1px, transparent 1.7px), radial-gradient(circle, #d8f5ff 0 1.4px, transparent 2px);
-    background-size: 90px 94px, 119px 120px, 66px 76px, 153px 150px;
-    background-position: 0 0, 26px 28px, 18px 47px, 65px 12px;
-    opacity: .7;
-    animation: festive-welcome-snow 15s linear infinite;
+    background-image: radial-gradient(ellipse 3px 4px at center, #fff 0, #eefaffbf 30%, #e4f4ff38 65%, transparent 100%), radial-gradient(ellipse 2px 3px at center, #fff 0, #e7f7ffc4 35%, transparent 100%), radial-gradient(ellipse 5px 6px at center, #f8ffffac 0, #ddf4ff3b 45%, transparent 100%), radial-gradient(ellipse 1.5px 2px at center, #fff 0, #ddf4ff99 55%, transparent 100%);
+    background-size: 111px 167px, 73px 131px, 181px 229px, 53px 97px;
+    background-position: 10px 0, 32px 22px, 65px 51px, 15px 41px;
+    opacity: .85;
+    animation: festive-natural-snow 18s linear infinite;
   }
   .festive-season .dashboard-intro > * { position: relative; z-index: 1; }
   .festive-season .dashboard-eyebrow { color: #ffe3a3; }
@@ -99,13 +104,15 @@
   }
   .festive-season .brand svg { filter: saturate(.85) brightness(1.05); }
   @keyframes festive-snow { from { background-position: 18px 15px, 48px 36px, 86px 10px; } to { background-position: 38px 145px, 34px 146px, 116px 170px; } }
-  @keyframes festive-welcome-snow { from { background-position: 0 0, 26px 28px, 18px 47px, 65px 12px; } to { background-position: 0 94px, 26px 148px, 18px 123px, 65px 162px; } }
-  @keyframes festive-sidebar-snow { from { background-position: 0 0, 37px 20px, 18px 45px; } to { background-position: 0 96px, 37px 140px, 18px 125px; } }
+  @keyframes festive-natural-snow { from { background-position: 10px 0, 32px 22px, 65px 51px, 15px 41px; } to { background-position: 10px 167px, 32px 284px, 65px 280px, 15px 332px; } }
+  @keyframes festive-tree-glow { from { filter: brightness(.94) drop-shadow(0 0 5px #ffdfa426); } to { filter: brightness(1.08) drop-shadow(0 0 11px #ffdfa454); } }
   @media (max-width: 700px) {
-    .festive-season .dashboard-intro::before { right: 8px; width: 100px; opacity: .35; }
+    .festive-season .dashboard-intro::before { right: 0; width: 125px; opacity: .35; }
     .festive-season .brand::before { right: 3%; width: 85px; height: 70px; opacity: .8; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .festive-season .sidebar::before,
+    .festive-season .dashboard-intro::before,
     .festive-season .sidebar::after,
     .festive-season .dashboard-intro::after,
     .festive-season .brand::after { animation: none; }
