@@ -42,14 +42,6 @@
   let submitting = false;
   let uncertain = false;
 
-  function freshReference() {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', second: '2-digit', hour12: false }).formatToParts(now);
-    const part = type => parts.find(item => item.type === type).value;
-    const stamp = part('year') + part('month') + part('day') + part('hour') + part('month') + part('second');
-    const random = window.crypto.getRandomValues(new Uint32Array(1))[0] % 9000 + 1000;
-    field('deposit-reference').value = entry.dataset.prefix + '-' + stamp + '-' + random;
-  }
   function resetIdentity() {
     verifiedAccount = '';
     name.value = '';
@@ -66,7 +58,6 @@
     field('deposit-amount').value = '';
     field('deposit-note').value = '';
     resetIdentity();
-    freshReference();
     status.textContent = '';
     review.hidden = true;
     resultPanel.hidden = true;
@@ -112,6 +103,7 @@
   entry.addEventListener('reset', event => { event.preventDefault(); resetForm(); });
   entry.addEventListener('submit', event => {
     event.preventDefault();
+    return; // The current backend requires a reference; wait for its update before enabling submission.
     if (verifiedAccount !== account.value.trim() || !name.value) {
       status.textContent = 'Verify the customer account before continuing.';
       account.focus();
@@ -125,7 +117,6 @@
       return;
     }
     approval = event.submitter && event.submitter.value === 'NO' ? 'NO' : 'YES';
-    field('review-reference').textContent = 'Reference: ' + field('deposit-reference').value;
     field('review-account').textContent = 'Account number: ' + verifiedAccount;
     field('review-name').textContent = 'Account name: ' + name.value;
     field('review-balance').textContent = 'Customer balance: ' + balance.value;
@@ -178,7 +169,7 @@
       }
     } catch (_) {
       uncertain = true;
-      field('review-action').textContent = 'The result could not be confirmed. Do not submit again until you check the transaction reference with an administrator.';
+      field('review-action').textContent = 'The result could not be confirmed. Check with an administrator before submitting again.';
     } finally {
       submitting = false;
       confirm.textContent = 'Proceed Transaction';
@@ -188,5 +179,4 @@
   });
   field('new-deposit').addEventListener('click', resetForm);
   field('print-deposit').addEventListener('click', () => window.print());
-  freshReference();
 })();

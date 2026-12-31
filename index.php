@@ -543,7 +543,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <script src="js/user.js"></script>
   <?php if ($canViewMarketer) { include __DIR__ . "/marketer.php"; ?>
     <script src="js/marketer-report.js?v=3"></script>
-    <script src="js/marketer.js?v=5" ></script>
+    <script src="js/marketer.js?v=6" ></script>
   <?php } ?>
   <script src="js/borrowers.js"></script>
   <script src="js/loans.js"></script>

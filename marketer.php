@@ -3,7 +3,6 @@ if (empty($canViewMarketer) || empty($_SESSION['username'])) {
     http_response_code(403);
     exit;
 }
-$depositPrefix = $canPostMarketer ? (getOrganisationInfo()['customertransaction_prefix'] ?? '') : '';
 $reportMarketers = [];
 $marketerListAvailable = true;
 if ($canViewDeposits && $isSuperadmin) {
@@ -26,8 +25,7 @@ if ($canViewDeposits && $isSuperadmin) {
     <?php if ($canPostMarketer): ?><section class="deposit-card" id="post-panel">
       <h2>Post Deposit</h2>
       <p>Verify the customer account and review the details before submitting.</p>
-      <form id="deposit-entry" autocomplete="off" data-prefix="<?= htmlspecialchars($depositPrefix, ENT_QUOTES, 'UTF-8') ?>">
-        <label>Transaction reference<input class="form-control" name="reference" id="deposit-reference" readonly required></label>
+      <form id="deposit-entry" autocomplete="off">
         <div class="deposit-fields">
           <label>Customer account number<input class="form-control" name="customeraccountnumber" id="deposit-account" required placeholder="Enter account number"></label>
           <label>Customer account name<input class="form-control" name="customeraccountname" id="deposit-name" readonly required placeholder="Verified account name"></label>
@@ -37,11 +35,12 @@ if ($canViewDeposits && $isSuperadmin) {
         <div id="deposit-status" role="status" aria-live="polite"></div>
         <div class="deposit-identity"><div><span>Account photo</span><img id="deposit-photo" src="images/assets/placeholder_user_image.jpg" alt="Customer account photo"></div><div><span>Account signature</span><img id="deposit-signature" src="images/assets/placeholder_signature.png" alt="Customer account signature"></div></div>
         <label>Description<input class="form-control" name="depositdescription" id="deposit-note" maxlength="150" required placeholder="Enter description"></label>
-        <button class="btn btn-primary" type="submit" name="action" value="YES">Submit Deposit</button>
+        <p>Deposit submission is temporarily unavailable while the backend is updated.</p>
+        <button class="btn btn-primary" type="submit" name="action" value="YES" disabled>Submit Deposit</button>
         <button class="btn btn-link" type="reset">Clear</button>
       </form>
       <div id="deposit-review" hidden>
-        <h3>Transaction summary</h3><p id="review-reference"></p><p id="review-account"></p><p id="review-name"></p><p id="review-balance"></p><p id="review-amount"></p><p id="review-note"></p><p id="review-action"></p>
+        <h3>Transaction summary</h3><p id="review-account"></p><p id="review-name"></p><p id="review-balance"></p><p id="review-amount"></p><p id="review-note"></p><p id="review-action"></p>
         <button class="btn btn-primary" type="button" id="confirm-deposit">Proceed Transaction</button>
         <button class="btn btn-link" type="button" id="edit-deposit">Edit details</button>
       </div>
