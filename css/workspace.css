@@ -72,6 +72,7 @@ body.bg-light{background:#f2f6fc!important;color:var(--ink);font:15px/1.5 "Segoe
 .deposit-card label{width:100%;margin:8px 0 16px}
 .deposit-card input{margin-top:7px;min-height:44px}
 .deposit-card .btn{padding:10px 18px}
+.deposit-identity{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.deposit-identity>div{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7faff;color:#526987;font-size:13px}.deposit-identity img{display:block;width:160px;height:120px;object-fit:contain;background:#fff;border-radius:8px}#deposit-status{min-height:1.5em;color:#526987}#deposit-review h3{font-size:18px;margin:20px 0}#deposit-review p{margin-bottom:8px}
 #review-amount{font-size:28px}
 .history-empty{text-align:center;padding:32px 0}
 .history-empty h3{font-size:19px;margin:16px 0 6px}
