@@ -56,12 +56,12 @@ if ($canViewDeposits && $isSuperadmin) {
         <label>Marketer
           <?php if ($isSuperadmin): ?>
             <select class="form-control" name="marketer" id="report-marketer" required>
-              <option value=""><?= $marketerListAvailable ? 'Select a marketer' : 'Marketer list unavailable' ?></option>
+              <option value="ALL">All marketers</option>
               <?php foreach ($reportMarketers as $marketer): ?>
                 <option value="<?= htmlspecialchars($marketer['username'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(($marketer['name'] ? $marketer['name'] . ' — ' : '') . $marketer['username'], ENT_QUOTES, 'UTF-8') ?></option>
               <?php endforeach; ?>
             </select>
-            <small><?= !$marketerListAvailable ? 'Unable to load users. Try again later.' : (count($reportMarketers) ? 'Select the marketer to view.' : 'No marketers found.') ?></small>
+            <small><?= !$marketerListAvailable ? 'Unable to load individual marketers. Try again later.' : (count($reportMarketers) ? 'Select all marketers or one marketer.' : 'No individual marketers found.') ?></small>
           <?php else: ?>
             <input class="form-control" type="email" name="marketer" id="report-marketer" value="<?= htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8') ?>" readonly required><small>Your signed-in email address.</small>
           <?php endif; ?>

@@ -68,7 +68,7 @@ function initMarketerReport(workspace) {
     reportEmail = find('report-marketer').value.trim();
     records = sampleRecords().filter(record => record.date >= start && record.date <= end && (method === 'ALL' || record.paymethod === method));
     page = 1;
-    message.textContent = 'Showing sample data for ' + reportEmail + '. No live deposit records have been loaded.';
+    message.textContent = 'Showing sample data for ' + (reportEmail === 'ALL' ? 'all marketers' : reportEmail) + '. No live deposit records have been loaded.';
     render();
   });
   prev.addEventListener('click', () => { if (page > 1) { page--; render(); } });
