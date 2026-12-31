@@ -24,6 +24,7 @@
       if (button) showPage(button.dataset.page);
     });
   }
+  if (workspace.querySelector('#marketer-report-filters')) initMarketerReport(workspace);
   if (!entry) return;
 
   const field = id => workspace.querySelector('#' + id);

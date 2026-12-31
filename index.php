@@ -30,7 +30,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=11" />
+  <link rel="stylesheet" href="css/workspace.css?v=12" />
 </head>
 
 <body class="bg-light">
@@ -542,7 +542,8 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <script src="js/workspace-nav.js"></script>
   <script src="js/user.js"></script>
   <?php if ($canViewMarketer) { include __DIR__ . "/marketer.php"; ?>
-    <script src="js/marketer.js?v=4" ></script>
+    <script src="js/marketer-report.js?v=1"></script>
+    <script src="js/marketer.js?v=5" ></script>
   <?php } ?>
   <script src="js/borrowers.js"></script>
   <script src="js/loans.js"></script>

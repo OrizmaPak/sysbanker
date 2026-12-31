@@ -35,9 +35,19 @@ $depositPrefix = $canPostMarketer ? (getOrganisationInfo()['customertransaction_
     </section>
     <?php endif; ?>
     <?php if ($canViewDeposits): ?><section class="deposit-card" id="view-panel" hidden>
-      <h2>View Deposits</h2>
-      <div class="history-empty"><i class="fa fa-history"></i><h3>Deposit history unavailable</h3>
-      <p>Your deposit records aren’t connected yet.</p></div>
+      <div class="report-heading"><div><div class="report-eyebrow">MARKETER DEPOSITS</div><h2>View Deposits</h2><p>Explore deposit activity using the filters below.</p></div><span class="report-demo-badge">Sample data</span></div>
+      <div class="report-notice"><i class="fa fa-info-circle" aria-hidden="true"></i> This preview uses sample records. It is not connected to live deposits.</div>
+      <form id="marketer-report-filters" class="report-filters" autocomplete="off">
+        <label>Marketer<input class="form-control" type="email" name="marketer" id="report-marketer" value="<?= htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8') ?>" <?= $isSuperadmin ? '' : 'readonly' ?> required><small><?= $isSuperadmin ? 'Enter the marketer’s email address.' : 'Your signed-in email address.' ?></small></label>
+        <label>Payment method<select class="form-control" name="paymethod" id="report-paymethod"><option value="ALL">All</option><option value="CASH">Cash</option><option value="TRANSFER">Transfer</option></select></label>
+        <label>Start date<input class="form-control" type="date" name="startdate" id="report-start" required></label>
+        <label>End date<input class="form-control" type="date" name="enddate" id="report-end" required></label>
+        <div class="report-filter-actions"><button class="btn btn-primary" type="submit"><i class="fa fa-search" aria-hidden="true"></i> Generate report</button></div>
+      </form>
+      <p class="report-message" id="report-message" role="status" aria-live="polite">Choose a date range to view sample deposits.</p>
+      <div class="report-results-head"><div><h3>Deposit report</h3><span id="report-count">No report generated</span></div><div class="report-actions"><button class="btn btn-outline-primary" id="report-print" type="button" disabled><i class="fa fa-print" aria-hidden="true"></i> Print</button><button class="btn btn-outline-primary" id="report-export" type="button" disabled><i class="fa fa-download" aria-hidden="true"></i> Export</button></div></div>
+      <div class="report-table-wrap"><table class="report-table"><thead><tr><th>Date</th><th>Reference</th><th>Customer</th><th>Account number</th><th>Pay method</th><th>Amount</th><th>Status</th></tr></thead><tbody id="report-rows"><tr><td colspan="7" class="report-empty">Generate a report to see sample records.</td></tr></tbody></table></div>
+      <div class="report-pagination"><span id="report-page-info">Page 0 of 0</span><div><button class="btn btn-outline-primary" type="button" id="report-prev" disabled>Previous</button><button class="btn btn-outline-primary" type="button" id="report-next" disabled>Next</button></div></div>
     </section>
     <?php endif; ?>
   </section>
