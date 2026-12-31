@@ -22,6 +22,26 @@ function drawGraph(type, target, data, title) {
   });
 }
 
+function renderDashboardChart(type, target, data, title, emptyMessage) {
+  const hasData = data.datasets.some(dataset => Array.isArray(dataset.data) && dataset.data.some(value => {
+    if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) return false;
+    return Number.isFinite(Number(value));
+  }));
+  if (hasData) {
+    drawGraph(type, target, data, title);
+    return;
+  }
+  const canvas = target.canvas;
+  canvas.hidden = true;
+  const state = document.createElement('div');
+  state.className = 'chart-empty-state';
+  state.setAttribute('role', 'status');
+  state.innerHTML = '<h5 class="chart-empty-title"></h5><div class="chart-empty-art" aria-hidden="true"><span class="chart-empty-orbit"></span><span class="chart-empty-bar chart-empty-bar-one"></span><span class="chart-empty-bar chart-empty-bar-two"></span><span class="chart-empty-bar chart-empty-bar-three"></span><span class="chart-empty-coin">₦</span><span class="chart-empty-spark chart-empty-spark-one">✦</span><span class="chart-empty-spark chart-empty-spark-two">✦</span></div><strong>No data yet</strong><p></p>';
+  state.querySelector('.chart-empty-title').textContent = title;
+  state.querySelector('p').textContent = emptyMessage;
+  canvas.parentElement.appendChild(state);
+}
+
 async function loadDashboard() {
   let initlabels = [];
   let initloanprincipal = [];
@@ -83,8 +103,8 @@ async function loadDashboard() {
     ],
   };
 
-  drawGraph("bar", ctx, monthlyloancount, "TOTAL LOANS RELEASED MONTHLY");
-  drawGraph("line", ctx2, monthlyprincipal, "TOTAL PRINCIPAL RELEASED MONTHLY");
+  renderDashboardChart("bar", ctx, monthlyloancount, "Total loans released monthly", "Loan activity will appear here when data is available.");
+  renderDashboardChart("line", ctx2, monthlyprincipal, "Total principal released monthly", "Principal activity will appear here when data is available.");
 
   document.getElementById("individualbtn").addEventListener("click", async () => {
     await openBorrowersDetail();
@@ -189,8 +209,8 @@ async function loadDashboard2() {
     ],
   };
 
-  drawGraph("bar", ctx, monthlyloancount, "TOTAL LOANS RELEASED MONTHLY");
-  drawGraph("line", ctx2, monthlyprincipal, "TOTAL PRINCIPAL RELEASED MONTHLY");
+  renderDashboardChart("bar", ctx, monthlyloancount, "Total loans released monthly", "Loan activity will appear here when data is available.");
+  renderDashboardChart("line", ctx2, monthlyprincipal, "Total principal released monthly", "Principal activity will appear here when data is available.");
 
   document.getElementById("individualbtn").addEventListener("click", async () => {
     await openBorrowersDetail();

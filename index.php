@@ -30,7 +30,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <link rel="stylesheet" href="css/buttons.dataTables.min.css" />
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/buttons.bootstrap4.min.css" />
-  <link rel="stylesheet" href="css/workspace.css?v=16" />
+  <link rel="stylesheet" href="css/workspace.css?v=17" />
   <link rel="stylesheet" href="css/seasonal.css?v=2" />
   <script src="js/seasonal.js?v=1"></script>
 </head>
@@ -562,7 +562,7 @@ $canViewMarketer = $canPostMarketer || $canViewDeposits;
   <script src="js/accounts.js"></script>
   <script src="js/option_settings.js"></script>
   <script src="js/administration.js?v=2"></script>
-  <script src="js/dashboard.js?v=2"></script>
+  <script src="js/dashboard.js?v=3"></script>
   <script src="js/budget.js"></script>
   <script src="js/search.js"></script>
 </body>
