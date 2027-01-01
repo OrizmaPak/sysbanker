@@ -4,7 +4,7 @@ body.bg-light{background:#f2f6fc!important;color:var(--ink);font:15px/1.5 "Segoe
 .navbar.fixed-top{height:60px;background:linear-gradient(105deg,#103873,#1559cc 65%,#1465d9)!important;border:0!important;padding:0 16px!important;box-shadow:0 2px 10px #102e631a!important}
 .sb-brand{margin:0;font-weight:700;letter-spacing:-.6px}
 .sb-brand b{color:#99e6ff}
-.sb-brand i{margin-right:7px}
+.sb-brand i{margin-right:13px}
 .sb-brand i,.sb-brand-name,.sb-brand b{display:inline-block;transform-origin:center;will-change:auto}
 .sb-brand-letter{display:inline-block;transform-origin:center 85%}
 .navbar .btn:hover{background:#ffffff20}
