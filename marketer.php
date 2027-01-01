@@ -35,7 +35,6 @@ if ($canViewDeposits && $isSuperadmin) {
       <p>Verify the customer account and review the details before submitting.</p>
       <form id="deposit-entry" autocomplete="off">
         <input type="hidden" name="reference" id="deposit-reference" value="<?= htmlspecialchars($depositReference, ENT_QUOTES, 'UTF-8') ?>">
-        <input type="hidden" id="deposit-balance">
         <div class="deposit-fields">
           <label>Customer account number<input class="form-control" name="customeraccountnumber" id="deposit-account" required placeholder="Enter account number"></label>
           <label>Customer account name<input class="form-control" name="customeraccountname" id="deposit-name" readonly required placeholder="Verified account name"></label>

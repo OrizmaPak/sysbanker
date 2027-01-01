@@ -30,7 +30,6 @@
   const field = id => workspace.querySelector('#' + id);
   const account = field('deposit-account');
   const name = field('deposit-name');
-  const balance = field('deposit-balance');
   const status = field('deposit-status');
   const photo = field('deposit-photo');
   const signature = field('deposit-signature');
@@ -45,7 +44,6 @@
   function resetIdentity() {
     verifiedAccount = '';
     name.value = '';
-    balance.value = '';
     photo.src = 'images/assets/placeholder_user_image.jpg';
     signature.src = 'images/assets/placeholder_signature.png';
   }
@@ -92,8 +90,6 @@
       }
       verifiedAccount = number;
       name.value = result.data.accountname;
-      const value = Number(result.data.balance);
-      balance.value = Number.isFinite(value) ? money.format(value) : '';
       setImage(photo, result.data.userphotoname);
       setImage(signature, result.data.userphotoname2);
       status.textContent = 'Account verified.';
