@@ -56,6 +56,7 @@
     ++lookupId;
     account.value = '';
     field('deposit-amount').value = '';
+    field('deposit-paymentmethod').value = '';
     field('deposit-note').value = '';
     resetIdentity();
     status.textContent = '';
@@ -121,6 +122,7 @@
     field('review-name').textContent = 'Account name: ' + name.value;
     field('review-balance').textContent = 'Customer balance: ' + balance.value;
     field('review-amount').textContent = 'Amount: ' + money.format(field('deposit-amount').valueAsNumber);
+    field('review-paymentmethod').textContent = 'Payment method: ' + field('deposit-paymentmethod').value;
     field('review-note').textContent = 'Description: ' + note.value;
     field('review-action').textContent = approval === 'YES' ? 'Action: Submit deposit' : 'Action: Send for approval';
     entry.hidden = true;
