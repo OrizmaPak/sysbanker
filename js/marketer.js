@@ -120,7 +120,6 @@
     approval = event.submitter && event.submitter.value === 'NO' ? 'NO' : 'YES';
     field('review-account').textContent = 'Account number: ' + verifiedAccount;
     field('review-name').textContent = 'Account name: ' + name.value;
-    field('review-balance').textContent = 'Customer balance: ' + balance.value;
     field('review-amount').textContent = 'Amount: ' + money.format(field('deposit-amount').valueAsNumber);
     field('review-paymentmethod').textContent = 'Payment method: ' + field('deposit-paymentmethod').value;
     field('review-note').textContent = 'Description: ' + note.value;
